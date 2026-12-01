@@ -137,6 +137,7 @@ Two gotchas, both measured:
 ## Do not mix them on one page
 
 | if you… | …then |
+| --- | --- |
 | publish the page from the exporter again | its Lua **replaces** whatever you hand-edited in `<page>.lua` |
 | `kwik page add` the same page twice | the second call is refused — the page exists |
 | edit `index.lua` by hand while the editor is open | the editor has the list in memory; reload the Simulator before trusting the page table |

@@ -18,15 +18,37 @@ assets, running the Simulator — is free and local (D2).
 | | |
 | --- | --- |
 | 1 credit | **$0.10** |
-| free tier | **30 credits, once per customer** (D16) — not monthly, not per key |
-| top-up | <https://kwiksher.com/cloud/credits/> |
+| free tier | **30 credits, once per customer** (D16) — production only; the beta below has none |
+| top-up | production: the credits page, once it is published. **Today the cloud is in beta** — see below |
 | identity | your **licence key**, issued by Polar when you buy credits. There is no account and no password: the key bought the credits, so the key is the identity. You never need a Polar account, and you never log into this site to render |
+
+### The cloud is in beta, and a key comes from a person
+
+There is no public checkout open today. A key is issued when an operator admits you, so the first step
+is asking for a **seat**:
+
+- **Ask** at the [beta access page](https://kwiksher.com/cloud-sandbox/beta-signup/) — it explains the
+  one step, which is an issue in the CLI's repository (`Beta access`), answered by hand.
+- An invitation arrives with **its own endpoint**. The beta runs against a separate Worker and the
+  Polar *sandbox*, so its key is not a production key and the two never validate each other.
+- A beta seat is **100 credits, once**, bought with the Polar test card `4242 4242 4242 4242`. Nothing
+  is charged, and nothing you make there exists in production.
+
+Once you have a key, log in against the endpoint your invitation quotes:
+
+```bash
+kwik cloud login --endpoint https://kwik5-cloud-api-stage.kwiksher.workers.dev
+```
+
+That flag is not optional on the beta. Without it the client talks to the production Worker, which does
+not know the sandbox organisation and answers `401 that key is not a licence key` — about a perfectly
+good key. Setting `KWIK_CLOUD_URL` does the same thing for a whole shell, and `kwik cloud login`
+without `--endpoint` keeps whatever endpoint is already stored.
 
 ### Putting the key in
 
-You get the key with your credits: the free 30, or a top-up from
-[the credits page](https://kwiksher.com/cloud/credits/). It is one line of characters, and it is the
-account — there is nothing else to register.
+You get the key with the credits you were granted or bought. It is one line of characters, and it is
+the account — there is nothing else to register.
 
 **Interactive, the normal case.** The prompt does not echo, so the key never appears on screen or in
 your shell history:
@@ -49,6 +71,7 @@ pbpaste | kwik cloud login --key-stdin            # macOS: straight from the cli
 ```bash
 kwik cloud status         # endpoint, key fingerprint, last job — exit 3 if not signed in
 kwik cloud credits        # balance and the price list
+kwik doctor               # signed in? which endpoint? (offline — it reads the stored config only)
 ```
 
 What is printed back is a **fingerprint**, never the key. That is why there is no

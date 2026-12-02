@@ -8,6 +8,7 @@ while the stack question is still open:
 | `/` | `layouts/home.html` + `data/*.yaml` | **landing page, first version** — copy is draft, two blocks are placeholders |
 | `/guides/` and `/guides/NN-*/` | **mounted** from `../docs/guides/*.md` | real content, six pages |
 | `/404.html` | `layouts/404.html` | real |
+| `/beta-signup/` | `content/en/beta-signup.md` | **how to ask for a beta seat** — the one public page inside the stage path (it explains a GitHub issue door, so it is read by people who are not testers yet) |
 
 `docs/new-site-plan.md` planned Astro for the landing page and, later, Hugo only for `/guides`. This
 project builds both surfaces in Hugo so the structure is visible today. Splitting later is a copy

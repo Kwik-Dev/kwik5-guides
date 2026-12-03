@@ -273,6 +273,18 @@ img { max-width: 100%; height: auto; }
 .oss-table td:nth-child(2) { width: 9rem; white-space: nowrap; font-size: .875rem; }
 .oss-table td:nth-child(3) { color: var(--fg-soft); }
 
+/* the free/metered table: three prose columns, so none of them is a number column */
+.split-table td:nth-child(2), .split-table td:nth-child(3) { width: 34%; vertical-align: top; }
+.split-table td.split-what { font-weight: 600; width: 24%; }
+.split-table th .split-note { display: block; text-transform: none; letter-spacing: 0; font-weight: 400; font-size: .78rem; color: var(--fg-soft); }
+.split-table td.split-local { color: var(--fg); }
+.split-table td.split-cloud { font-variant-numeric: tabular-nums; }
+@media (max-width: 34rem) {
+  .split-table td, .split-table th { display: block; border-bottom: none; padding: .3rem .6rem; width: auto !important; }
+  .split-table tr { display: block; padding: .7rem 0; border-bottom: 1px solid var(--line); }
+  .split-table thead { display: none; }
+}
+
 /* ============ beta ceiling (credits page, stage build only) ============ */
 
 .beta-ceiling { border-top: 1px solid var(--line); }

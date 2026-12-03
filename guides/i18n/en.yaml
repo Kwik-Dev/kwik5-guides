@@ -12,6 +12,7 @@ nav.how: How it works
 nav.art: Your art
 nav.features: Features
 nav.oss: Open source
+nav.split: Free vs cloud
 nav.pricing: Pricing
 nav.faq: FAQ
 nav.credits: Credits
@@ -61,6 +62,7 @@ section.how: How it works
 section.art: Your art, or generated art — your machine, or ours
 section.features: Features
 section.oss: Everything you run is open source
+section.split: What is free, and what credits buy
 section.pricing: Pricing
 section.faq: FAQ
 
@@ -68,10 +70,23 @@ oss.table.component: Component
 oss.table.ships_as: Ships as
 oss.fork_link: Kwik-Dev fork ↗
 
+# The free/metered table. Column headers are i18n, row content is data/en/split.yaml —
+# a row is a tool the reader is about to be quoted a price for, so the labels matter more
+# than they look.
+split.table.what: What it is
+split.table.local: On your machine
+split.table.local_note: free · open source · offline
+split.table.cloud: On our GPUs
+split.table.cloud_note: metered in credits · $0.10 each
+
 pricing.lede_html: >-
   The software is free. Credits buy cloud GPU time, at <strong>${{ .usd }}</strong> per credit,
   and a ten-page book is about <strong>{{ .credits }} credits</strong>.
 pricing.free_label: Free tier
+pricing.beta_label: This beta
+pricing.beta_note: >-
+  once, on a seat — there is no free tier here, and no second purchase: the stage cap is a
+  lifetime ceiling, not a monthly allowance
 pricing.credits_unit: credits
 pricing.table.tool: Cloud tool
 pricing.table.credits: Credits

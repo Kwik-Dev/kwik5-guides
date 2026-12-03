@@ -138,6 +138,49 @@
     </tbody>
   </table>
   <p class="muted small">{{ $d.oss.footnote }}</p>
+  {{/* The manual's OSS chapter is the long form of this table: one page per repository, how each
+       builds by hand, what its CI runs. `relURL` and not an absolute kwiksher.com path — the same
+       tree is published under /cloud-sandbox/ today and /cloud/ later, and deploy/site.sh builds
+       the manual with `--baseURL …/reference/` for whichever target it is. */}}
+  <p class="oss-reference">
+    <a href="{{ "reference/oss/" | relURL }}">{{ i18n "oss.reference_link" }}</a>
+    <span class="muted small">{{ i18n "oss.reference_note" }}</span>
+  </p>
+</section>
+
+{{/* The line between the two neighbours. Without this table the previous section says "everything
+     you run is open source" and the next one is a price table, which reads as the contradiction it
+     is not. The left column is oss.yaml's components doing the same work; the right column is
+     pricing.yaml's tools. Keep the rows in step with both files. */}}
+<section id="split" class="section">
+  <h2>{{ i18n "section.split" }}</h2>
+  <p class="section-lede">{{ $d.split.lede }}</p>
+
+  <table class="price-table split-table">
+    <thead>
+      <tr>
+        <th>{{ i18n "split.table.what" }}</th>
+        <th>
+          {{ i18n "split.table.local" }}
+          <span class="split-note">{{ i18n "split.table.local_note" }}</span>
+        </th>
+        <th>
+          {{ i18n "split.table.cloud" }}
+          <span class="split-note">{{ i18n "split.table.cloud_note" }}</span>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      {{ range $d.split.rows }}
+        <tr>
+          <td class="split-what">{{ .what }}</td>
+          <td class="split-local">{{ .local }}</td>
+          <td class="split-cloud muted">{{ .cloud }}</td>
+        </tr>
+      {{ end }}
+    </tbody>
+  </table>
+  <p class="muted small">{{ $d.split.footnote }}</p>
 </section>
 
 <section id="pricing" class="section">
@@ -152,11 +195,23 @@
       <p class="price-amount"><span>{{ $d.pricing.book.credits }}</span> {{ i18n "pricing.credits_unit" }}</p>
       <p class="price-note">{{ $d.pricing.book.note }}</p>
     </div>
+    {{/* The free-tier card is a production fact (D16: 30 credits, once per customer). The stage
+         build has no free tier at all — the beta seat is 100 credits, once — so printing 30 here
+         on cloud-sandbox would advertise a grant the stage Worker refuses. Same cap number the
+         credits page and the Worker's stage vars carry (packs.yaml). */}}
+    {{ if partial "is-stage.html" . }}
+    <div class="price-card price-card-free">
+      <p class="price-label">{{ i18n "pricing.beta_label" }}</p>
+      <p class="price-amount"><span>{{ $d.packs.beta.capCredits }}</span> {{ i18n "pricing.credits_unit" }}</p>
+      <p class="price-note">{{ i18n "pricing.beta_note" }}</p>
+    </div>
+    {{ else }}
     <div class="price-card price-card-free">
       <p class="price-label">{{ i18n "pricing.free_label" }}</p>
       <p class="price-amount"><span>{{ $d.pricing.freeCredits }}</span> {{ i18n "pricing.credits_unit" }}</p>
       <p class="price-note">{{ $d.pricing.freeNote }}</p>
     </div>
+    {{ end }}
   </div>
 
   <table class="price-table">

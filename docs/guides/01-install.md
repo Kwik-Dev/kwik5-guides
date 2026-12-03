@@ -94,6 +94,11 @@ installed by *you* except `kwik` itself.
 | model weights | **`kwik setup`**, after you pick a menu option | Hugging Face, into a cache (`KWIK_MODEL_DIR`, `HF_HOME`, ComfyUI's `models/`) | sizes are printed before anything downloads |
 | Python, Docker, `nvidia-container-toolkit` | **never** | — | `--native` creates its own venv; `--docker` *detects* Docker and prints the install block instead of installing it. The one Python `kwik` will install is its own `~/.kwik/venv`, with your answer |
 
+The tool half of `kwik setup` has a page of its own in the reference manual — the four tools, what each
+probe actually checks, the three answers and what they may run, the non-interactive flags and exit
+codes, and where ComfyUI is *not*:
+[The toolchain kwik setup asks about](https://kwiksher.com/cloud-sandbox/reference/oss/toolchain/).
+
 Two consequences worth knowing before you read the menu:
 
 - **`kwik setup --native`** is `venv + Guaardvark + ComfyUI as its plugin`, bound to `127.0.0.1`. It

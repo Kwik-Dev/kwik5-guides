@@ -14,7 +14,7 @@ saying plainly because "Kwik Cloud has an MCP endpoint" is true and "`kwik` is a
 | what | status |
 | --- | --- |
 | `kwik skill print` / `install` / `update` | **Available** — run against the CLI's own binary to write this page |
-| the bundled `SKILL.md` has the frontmatter a skill registry needs | **Open** — it has none, so pi reads the file and does not register it (workaround below) |
+| the project template's own skill, `kwik-book-builder` | **Available** — `kwik new` clones it with the project; putting it where an agent looks is one `cp` |
 | `kwik mcp` — a stdio facade over the cloud tools | **Decided, not built** — there is no `mcp` command in the CLI |
 | `POST /mcp` on the cloud Worker | the API's own endpoint ([03 — The cloud](03-cloud.md)), not `kwik`'s; nothing in the CLI proxies it |
 | an MCP server for the local backend | **Available, and it is Guaardvark's** — `python -m backend.mcp http` on `127.0.0.1:8788/mcp`, not a `kwik` command |
@@ -57,7 +57,7 @@ unauthenticated read is allowed — the document is public) and compares. It wil
 The two copies are kept deliberately: the bundled one matches *your binary's* version and the served
 one matches *the deployed API*, and `--json` reports both comparisons without writing anything.
 
-## pi, worked through
+## pi: one command, then ask in English
 
 ```bash
 kwik skill install --for pi --json
@@ -65,24 +65,69 @@ kwik skill install --for pi --json
 #  "installed":"/Users/you/.pi/agent/skills/kwik5/SKILL.md","source":"bundled"}
 ```
 
-That is the whole install. Two files land in `~/.pi/agent/skills/kwik5/`, pi's user skills directory,
-and from then on the agent has the credit table and the job contract in reach without being told.
+pi scans its skill directories at startup — `~/.pi/agent/skills/`, `~/.agents/skills/`, and a project's
+`.agents/skills/` — and tells the model each skill's name and description. The body is read only when a
+task matches that description, so there is nothing to switch on: **restart the session** and the next
+request about a render, credits or a video clip arrives with the contract already in hand.
 
-**The gap, and the two-minute fix.** pi implements the Agent Skills specification: a `SKILL.md` is
-advertised to the model by its **`name`** and **`description`** frontmatter, and a file with no
-`description` is parsed and skipped. The bundled document is prose from its first line — no
-frontmatter — so a fresh `kwik skill install --for pi` writes a file pi will *not* offer. Add it:
-
-```markdown
----
-name: kwik5
-description: Render picture-book art, narration and video with Kwik Cloud, and build with kwik. Use when a task involves a Kwik 5 book, a page render, narration, a video clip, Cast LoRA training, credits, or the kwik CLI.
----
+```text
+> what will a page render cost, and can I retry it if the network drops?
+  → 2 credits for cast_render; the submit needs an Idempotency-Key, and a retry
+    with the same key returns the same job and costs nothing.
 ```
 
-Prepend that to `~/.pi/agent/skills/kwik5/SKILL.md` and pi finds it. From then on `kwik skill update`
-will see a file that differs from the service copy and refuse to overwrite it (exit 3) — which is the
-correct answer, not a broken one: `--force` is how you say you meant it.
+```text
+> render page p3 of my-book — Ellie in the meadow
+  kwik book set my-book p3 --tags ellie,meadow --action "@ellie walks through @meadow."
+  kwik cloud render --scene .kwik/scenes/my-book/p3.json --book my-book --page p3
+  kwik cloud wait <job_id> --download .kwik/out
+```
+
+That second one is the whole loop, and the skill is why the agent prices before it spends and stops at
+a 402 instead of retrying it.
+
+**Per project instead of per user:** `kwik skill install --for pi --dir .agents/skills/kwik5` — pi reads
+a project's `.agents/skills/` too, so the skill travels with the repository and nobody has to install it
+twice.
+
+## Claude Code: the same file, its own directory
+
+```bash
+kwik skill install --for claude --json
+# {"dir":"/Users/you/.claude/skills/kwik5",
+#  "installed":"/Users/you/.claude/skills/kwik5/SKILL.md","source":"bundled"}
+```
+
+Claude Code reads personal skills from `~/.claude/skills/` and project skills from `.claude/skills/`,
+which is the only difference from the pi install — both get `SKILL.md` and `tools.json`, and both are
+routed by the same description. For a project-local copy:
+
+```bash
+cd my-book
+kwik skill install --for claude --dir .claude/skills/kwik5
+claude
+> narrate page p3 from its caption, and tell me the cost before you start
+```
+
+The two flags that matter when this goes wrong: `--dir PATH` overrides the table outright, and
+`kwik skill install` is safe to re-run — it overwrites `SKILL.md` and `tools.json` and touches nothing
+else in that directory.
+
+## The template ships a skill too
+
+`kwik new` clones `kwik5-project-template`, which carries its own `SKILL.md` at the project root —
+`kwik-book-builder`, and it is about building rather than billing: the four book variants, the page
+contracts (1920 × 1280 pages, 1280 × 720 video, chroma `#00B140`), the `kwik script run` pipeline, the
+traps that cost hours, and what "done" means. An agent does not scan a repository root, so put it where
+yours looks:
+
+```bash
+mkdir -p .agents/skills/kwik5-book-builder
+cp SKILL.md .agents/skills/kwik5-book-builder/          # pi; use .claude/skills/… for Claude Code
+```
+
+Two skills, two jobs: `kwik5` answers "what will this cost and how do I not waste a credit";
+`kwik5-book-builder` answers "which variant is this page, and why is it blank".
 
 ## What the skill actually tells an agent
 

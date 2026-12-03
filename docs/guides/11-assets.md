@@ -110,6 +110,73 @@ thing worth carrying across is what Kwik learned the hard way: **video with alph
 and H.265 are `yuv420p`, Theora has no alpha plane, so a subject that must sit over a separate plate is
 rendered on a flat field and keyed at runtime — `#00B140`, never white.
 
+## Switching between local and cloud
+
+There is no switch to flip and no `backend:` key in `book.yaml`. **The command is the choice**, one
+job at a time, so a book built on Guaardvark can buy one expensive clip and go back to its own GPU for
+everything else:
+
+| what | on your machine — Guaardvark, free | in Kwik Cloud — credits |
+| --- | --- | --- |
+| page art | `kwik script run render_pages` | `kwik cloud render --book B --page P [--kind plate]` |
+| video clip | `kwik script run render_local --page p3 [--chroma]` | the `video_clip` tool over the API or MCP — **no `kwik` verb yet** |
+| narration | `kwik script run render_audio --generate` | `tts_speak`, API/MCP |
+| music | the local music model, through the same envelope | `music_bed`, API/MCP |
+| upscale | `kwik script run upscale_plates --engine guaardvark` | `upscale`, API/MCP |
+| Cast LoRA | your own GPU, your own schedule | `cast_train`, API/MCP |
+
+`kwik cloud render` submits **`cast_render` only** — a page image (`--kind plate`) or a flat chroma
+take (`--kind flat`). Everything else in the right-hand column exists in the cloud catalogue and is
+reachable over `POST /v1/jobs` or `/mcp`; it is not wired to a CLI verb yet, and saying otherwise is how
+a guide sends someone looking for a flag that does not exist.
+
+Nothing local ever consults the cloud and nothing cloud touches Guaardvark. That is D14 in code — a
+job that would spend money has to be a command you typed, never a fallback:
+
+```bash
+kwik script run render_pages --all                 # free: your GPU, your electricity
+
+kwik cloud render --book my-book --page p7 --dry-run   # the price, before anything is sent
+kwik cloud render --book my-book --page p7             # {"job_id": …}, credits held
+kwik cloud wait <job_id> --download out/p7             # the file lands where you say
+
+kwik script run render_local --all-pending         # back to local; the key was never needed
+```
+
+**`--dry-run` is the bridge.** It prints the request with its `credits_estimated` and refuses (exit 3)
+when the render is impossible — no project, no such page, no scene — without a network call, so checking
+what a cloud take would cost costs nothing.
+
+### What actually changes when you switch
+
+- **Cloud side: endpoint and key are sticky state.** `kwik cloud status` prints the endpoint and a key
+  fingerprint; `kwik cloud login --endpoint <url>` stores a different one (production, or
+  `…-stage.kwiksher.workers.dev` for the beta), `KWIK_CLOUD_URL` overrides it for one shell, and
+  `kwik cloud logout` forgets the key. A stored endpoint that no longer answers looks like this, and it
+  is worth reading as "wrong endpoint", not "cloud is down":
+
+  ```
+      endpoint: http://localhost:8787
+      key: key:…_key
+  warn cannot reach http://localhost:8787
+  ```
+
+- **Local side: environment, not flags.** `GUAARDVARK_SERVER`, `GUAARDVARK_URL`, `GUAARDVARK_CLI`,
+  `GUAARDVARK_VIDEO_DIR` (see [Running it all locally](https://kwiksher.com/cloud-sandbox/reference/oss/local/)).
+  Leaving them exported costs nothing while you are buying a cloud take, and being signed in does not
+  change what the scripts do.
+
+- **Nothing to install or uninstall.** Guaardvark running does not make `kwik cloud render` use it;
+  a signed-in key does not make `render_pages` reach the network.
+
+### What does not exist, so nobody hunts for it
+
+- **No global backend setting** — not a `kwik config`, not a per-book key. `book.yaml` describes the
+  book, not where the GPU is.
+- **`kwik setup --cloud-only`** is specified and **not built** (`SPEC.md` §30.4). "Cloud only" today
+  means: do not export `GUAARDVARK_*`, and use `kwik cloud …`.
+- **No automatic retry to the cloud** when a local render fails, and no automatic choice between them.
+
 ## For a Kwik book: three chains
 
 Everything under `Solar2D/App/<book>/` is **generated**; the sources own the content. An agent that

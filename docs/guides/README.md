@@ -31,6 +31,7 @@ page says which one.
 | [08 — The book's seal](08-provenance.md) | a verifiable seal on a finished book: what it proves, what it does not, who signs which file, **what Kwik actually stores (one 32-byte hash — there is no seal database)**, the colophon page (奥付) that prints it, use cases for authors and for Kwik, and why no wallet is involved. **available on stage** — every verb runs, including `publish`/`withdraw` and the public member index at `/v1/club/index` | author, designer, agent |
 | [09 — New project, new page](09-new-project-and-pages.md) | the four ways to make a project and add a page — `kwik` CLI, Kwik exporter, Kwik editor, or three files by hand — what each writes, and which one owns a page so they do not overwrite each other | author, designer, agent |
 | [10 — Agents](10-agents.md) | what an AI agent gets from `kwik`: the bundled `SKILL.md` (`kwik skill install --for pi`), `--json` and exit codes, the toolchain questions an agent must not answer, and where the MCP surfaces actually are — none of them `kwik`'s | agent, author |
+| [11 — Assets](11-assets.md) | how an agent generates images and video on the local backend — for a Kwik book (Fountain → layers YAML → PSD → Lua; plates; clips → `assets/videos/`) and for anything that is not a book, with the commands, the file tree and the gates | author, agent |
 
 ## The one rule these pages follow
 

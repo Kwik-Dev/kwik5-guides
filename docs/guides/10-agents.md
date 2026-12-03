@@ -173,6 +173,9 @@ Three surfaces, none of them a `kwik` command:
 | the cloud Worker, discovery | the catalogue and the skill as documents | `GET /v1/tools.json`, `GET /v1/skill` — diff these against the bundled copies instead of parsing Markdown |
 | Guaardvark | the local backend: generation jobs, models, the media pipeline | its own server, `python -m backend.mcp http` → `127.0.0.1:8788/mcp`, documented by the project |
 
+What the local MCP actually produces — images and clips, and where they land — is
+[11 — Assets](11-assets.md).
+
 `kwik mcp` is designed (one stdio toolbox over the cloud tools, so an agent does not need to know which
 tool is paid) and **not built**. Until it is, an agent that wants the cloud calls connects to the Worker
 directly with the licence key, and an agent that wants local generation connects to Guaardvark's MCP —

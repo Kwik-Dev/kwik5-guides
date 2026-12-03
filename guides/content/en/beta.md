@@ -15,9 +15,15 @@ The new site and the manual, running against stage. It is the same source as the
 published at a different path against a different Worker, so a mistake here cannot reach a customer.
 
 - **API:** `https://kwik5-cloud-api-stage.kwiksher.workers.dev`
+- **The CLI needs that endpoint spelled out.** `kwik` defaults to the production Worker, which does not
+  know the sandbox organisation and answers `401 that key is not a licence key` about a good key:
+  `kwik cloud login --endpoint https://kwik5-cloud-api-stage.kwiksher.workers.dev`. `kwik doctor` then
+  prints the fingerprint and the endpoint it is using.
 - **Payments:** Polar sandbox — test card `4242 4242 4242 4242`, any future expiry, any CVC
 - **Access:** HTTP Basic auth, because this is a private beta. The username is `beta`; the password
   comes from whoever invited you, never from this page.
+- **A seat:** you were invited, so nothing to do. If you found this page and want one,
+  [beta access](/beta-signup/) explains the one step — a GitHub issue, answered by hand.
 
 ## Your credits
 

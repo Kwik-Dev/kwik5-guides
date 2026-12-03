@@ -17,14 +17,39 @@ The rule behind all of this: **a failure is a decision with one next action**, n
 | --- | --- | --- |
 | `0` | ok | — |
 | `1` | usage, or an environment prerequisite is missing | read the message; it names the command |
-| `2` | bad key or bad argument | fix the argument, or `kwik cloud login` |
-| `3` | not signed in | `kwik cloud login` |
+| `2` | bad key or bad argument | fix the argument, or `kwik cloud login` (see *a key you do not have yet*, below) |
+| `3` | not signed in | `kwik cloud login` — and `kwik doctor` says whether one is stored, and which endpoint |
 | `4` | network — the endpoint is unreachable | retry; check `kwik cloud status` for the endpoint |
 | `5` | the worker refused the scene | edit the scene (usually an unknown `@tag`) |
 | `6` | unknown job id | check the id; jobs are scoped to your customer |
 | `7` | the job failed — **credits were returned** | retry, or skip the page |
 
 `status` with no key exits `3`, which is why it is safe in a script.
+
+## A key you do not have yet
+
+There is no public checkout open while the cloud is in beta, so "invalid key" is usually not a bad key:
+it is no key, or a key for the wrong endpoint.
+
+```bash
+kwik doctor     # offline: is a key stored, and which endpoint does it point at?
+```
+
+- **No key at all.** `kwik doctor` says *not signed in* and names the page that asks for a seat:
+  <https://kwiksher.com/cloud-sandbox/beta-signup/>. The request is a **Beta access** issue in the CLI
+  repository, answered by hand; the key arrives with the invitation.
+- **A key that is refused with `401` while `kwik doctor` says you are signed in.** The endpoint is the
+  problem, not the key. A beta key belongs to the Polar *sandbox* and only validates against the stage
+  Worker, while the client defaults to the production one. Log in again against the endpoint your
+  invitation quotes:
+
+  ```bash
+  kwik cloud login --endpoint https://kwik5-cloud-api-stage.kwiksher.workers.dev
+  ```
+
+  `kwik cloud status` prints the endpoint in use, so this is checkable rather than memorable.
+- **A `402` whose `top_up_url` is a 404.** The production credits page is not published yet. In the beta
+  the balance is topped up with a test-card purchase, not that link.
 
 ## Cloud error bodies
 
@@ -33,7 +58,7 @@ The rule behind all of this: **a failure is a decision with one next action**, n
 | `400` | `bad_request` | missing `Idempotency-Key`, unknown tool, bad `units` |
 | `400` | `duration_cap` | over 15 s per clip or 60 s per job — the body names both numbers |
 | `400` | `asset_expired` | the upload you referenced is older than 24 h |
-| `401` | `unauthorized` | missing or invalid Polar key |
+| `401` | `unauthorized` | missing or invalid Polar key — or a **good** key against the wrong org; see below |
 | `402` | `insufficient_credits` | read `credits_available`, `estimated_cost`, `top_up_url`; do not loop |
 | `404` | `not_found` | unknown job, or not yours |
 | `409` | `idempotency_conflict` | same key, different body — use a new key for different work |

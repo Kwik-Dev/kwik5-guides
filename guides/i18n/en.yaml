@@ -69,6 +69,10 @@ section.faq: FAQ
 oss.table.component: Component
 oss.table.ships_as: Ships as
 oss.fork_link: Kwik-Dev fork ↗
+oss.reference_link: The OSS chapter of the manual ↗
+oss.reference_note: >-
+  — one page per repository: the twelve public repos, how each builds by hand, what its CI runs, and
+  how to point the whole set at localhost.
 
 # The free/metered table. Column headers are i18n, row content is data/en/split.yaml —
 # a row is a tool the reader is about to be quoted a price for, so the labels matter more

@@ -625,3 +625,7 @@ img { max-width: 100%; height: auto; }
   padding: 0.05rem 0.3rem;
 }
 .stage-banner a { color: #1c1d20; text-decoration: underline; }
+
+/* the OSS table's long-form link: the manual chapter, not a second table */
+.oss-reference { margin: 1rem 0 0; }
+.oss-reference a { font-weight: 600; }

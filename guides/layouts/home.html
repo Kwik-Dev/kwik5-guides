@@ -138,6 +138,14 @@
     </tbody>
   </table>
   <p class="muted small">{{ $d.oss.footnote }}</p>
+  {{/* The manual's OSS chapter is the long form of this table: one page per repository, how each
+       builds by hand, what its CI runs. `relURL` and not an absolute kwiksher.com path — the same
+       tree is published under /cloud-sandbox/ today and /cloud/ later, and deploy/site.sh builds
+       the manual with `--baseURL …/reference/` for whichever target it is. */}}
+  <p class="oss-reference">
+    <a href="{{ "reference/oss/" | relURL }}">{{ i18n "oss.reference_link" }}</a>
+    <span class="muted small">{{ i18n "oss.reference_note" }}</span>
+  </p>
 </section>
 
 {{/* The line between the two neighbours. Without this table the previous section says "everything

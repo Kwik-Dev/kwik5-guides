@@ -4,7 +4,7 @@ description: What local generation needs — RAM, VRAM, disk, platform — and t
 order: 0
 audience: author
 status: hardware numbers are the backend's, not ours; kwik setup is decided (D14, REX.3c) — not built
-updated: 2026-11-25
+updated: 2026-12-04
 ---
 
 # Your machine
@@ -57,11 +57,41 @@ actually do — a static table goes stale, and a stale capability claim costs an
 | --- | --- | --- | --- |
 | **macOS, Apple Silicon** | native | **Metal / MPS** | the only GPU path a Mac has; Docker cannot pass Metal into a container, so a container is CPU-only |
 | **macOS, Intel** | native | **CPU only** | it works and it is slow; treat local generation as "images, eventually" |
-| **Windows 11** | **WSL2** | CUDA inside WSL2 | there is no native Windows backend: Guaardvark's Windows support *is* WSL2, and it is still being verified — the `kwik` binary, the project and the Simulator stay on the Windows side |
+| **Windows 11** | **WSL2** | CUDA inside WSL2 | there is no native Windows path for either half: Guaardvark's Windows support *is* WSL2, and it is still being verified — and `kwik` itself is run **inside WSL** too. The project and the **Windows** Simulator stay on the Windows side. PowerShell and `cmd.exe` are not supported terminals; a Linux Simulator inside WSL is not an option |
 | **Linux** | native or Docker | CUDA (Docker needs `nvidia-container-toolkit`) | the primary target, and the only place everything is tested |
 
-The Simulator runs on all four. `kwik` itself runs on all four. It is the *backend* that is
-platform-dependent, and the cloud is the answer when yours is not in the comfortable column.
+The Simulator runs on all four. `kwik` itself runs on all four — on Windows as the Linux build
+inside WSL. It is the *backend* that is platform-dependent, and the cloud is the answer when yours is
+not in the comfortable column.
+
+### On Windows, both halves are WSL2
+
+There is one supported Windows setup, and it is a split: **`kwik` runs inside WSL** (the Linux build),
+and the **Windows Solar2D Simulator** runs on the Windows side, launched from that WSL terminal.
+
+- **No PowerShell, no `cmd.exe`.** The CLI's command layer and every script it shells out to are POSIX.
+  Open a WSL shell and run `kwik` there.
+- **Never the Linux Simulator.** A snap or `/opt` Solar2D inside the distro renders through a different
+  image path, has no Photoshop beside it, and is not the runtime the PSD → book pipeline is tested
+  against. `kwik` searches only the Windows install under WSL, and finds the default one
+  (`Program Files (x86)`) by itself; point it elsewhere only if yours is somewhere unusual:
+
+  ```bash
+  export KWIK_SOLAR2D_PATH="/mnt/c/Program Files (x86)/Corona Labs/Corona/Corona Simulator.exe"
+  ```
+
+  (the Windows installer is 32-bit, so it lands in `Program Files (x86)`). Left alone, the CLI searches
+  the Windows installs under `/mnt/c` and nothing else — never `/snap/bin/solar2d` or
+  `/opt/Corona/…`.
+- **Keep the project under `/mnt/c/…`.** The Simulator opens the project through Windows paths, and the
+  exporter writes next to the PSD, so the Windows-side tools and the WSL-side `git` must see one tree.
+  One folder per book, in the profile: `C:\Users\<username>\Documents\Kwik\MyBook` — or
+  `C:\Users\<username>\GitHub\MyBook` if you keep books beside your code. Mind the redirect: on
+  most Windows 11 installs `Documents` is `OneDrive\Documents`, and the sync client will fight the
+  Simulator over PSDs; use `C:\Users\<username>\Kwik` there.
+
+The reference manual carries the full spec:
+[Windows (WSL)](https://kwiksher.com/cloud-sandbox/reference/kwik_cli/windows_wsl/).
 
 ### By workload
 
@@ -89,7 +119,7 @@ Krea 2 image generation and LoRA training** (slow). **Not** verified on a Mac, b
 statement: clips through ComfyUI on Metal — there is no render on file — so treat video as a cloud job,
 and treat every Mac number as "images, yes; video, unproven".
 
-### On Windows, the split is WSL2
+### On Windows, the backend lives inside WSL2
 
 Install the NVIDIA driver on Windows and let WSL2 see it; the backend, its Python and its models then
 live inside the distro, where `kwik setup --native` can put them. Give the distro the RAM: WSL2 takes

@@ -64,7 +64,7 @@ Every tool, on your machine or in the cloud, with its cost and whether it is bui
 | --- | --- |
 | OS | macOS (Intel or Apple Silicon), Linux; Windows 11 through WSL — PowerShell and `cmd.exe` are not supported terminals, and the Simulator is the **Windows** one ([Your machine](00-env.md#on-windows-both-halves-are-wsl2)) |
 | Runtime | none — `kwik` is a single Go binary that runs its own Lua |
-| Also needed | the **Solar2D Simulator** (the app your book plays in) — a separate download from [solar2d.com](https://solar2d.com/#download); `kwik` finds it in this order: `--solar2d <path>` → `KWIK_SOLAR2D_PATH` → the path recorded in `.kwik/config` |
+| Also needed | the **Solar2D Simulator** (the app your book plays in) — a separate download from [solar2d.com](https://solar2d.com/#download); `kwik` finds it in this order: `--solar2d <path>` → `KWIK_SOLAR2D_PATH` → the path remembered in `.kwik/project.json` → the platform default |
 | Not needed to run a book | Python, Node, Docker, a compiler, a GPU — and Python is needed only by `kwik psd new` and `kwik icon`, which `kwik setup` can put in their own venv |
 
 `kwik doctor` reports what is present, and `kwik doctor --json` reports it for scripts and agents.
@@ -238,7 +238,7 @@ ran. Then remove the rest by hand:
 | Guaardvark in Docker | the fork's own compose stack | `docker compose down -v` in that directory — the `-v` is the part that deletes the volumes |
 | ffmpeg, ffprobe, python3 | your package manager, where you installed them | `brew uninstall ffmpeg-full`, `sudo apt remove ffmpeg`, `winget uninstall ...`. `kwik` does not uninstall these, because it did not install them |
 | the Exporter panel | inside each project, `UXP/` | delete `UXP/`, or remove **Kwik Exporter** in Photoshop's plugin manager. It is a panel, not a system install |
-| the cloud key | `~/Library/Application Support/kwik/credentials` (macOS), `~/.config/kwik/credentials` (Linux), `%AppData%\kwik\credentials` (Windows) | `rm` that file. There is no logout command: the file is the session ([03 — The cloud](03-cloud.md#where-it-is-stored)) |
+| the cloud key | `cloud.json` — `~/Library/Application Support/kwik/cloud.json` (macOS) or `~/.config/kwik/cloud.json` (Linux, Windows; `KWIK_HOME` overrides the directory) ([03 — The cloud](03-cloud.md#where-it-is-stored)) | `kwik cloud logout`, or delete that file |
 | the Solar2D Simulator | your own download from [solar2d.com](https://solar2d.com/#download) | delete the application. `kwik` never installed it |
 | your book | the project directory | `rm -rf` it. Everything a project owns is inside that directory, including `.kwik/` |
 | `kwik` itself | wherever you placed it | `rm $(command -v kwik)` |

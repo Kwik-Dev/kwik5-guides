@@ -80,17 +80,19 @@ machine, and a key in either of those is a key to rotate.
 
 ### Where it is stored
 
-One file, outside every project, mode **0600** (its directory 0700):
+One file, `cloud.json`, outside every project, mode **0600** — the file, not the directory:
+`kwik` makes that directory with an ordinary `mkdir -p`, so the key is protected by its own mode only.
 
 | OS | path |
 | --- | --- |
-| macOS | `~/Library/Application Support/kwik/credentials` |
-| Linux | `~/.config/kwik/credentials` |
-| Windows | `%AppData%\kwik\credentials` |
+| macOS | `~/Library/Application Support/kwik/cloud.json` |
+| Linux | `~/.config/kwik/cloud.json` (or `$XDG_CONFIG_HOME/kwik/cloud.json`) |
+| Windows | `~/.config/kwik/cloud.json` — the same rule; there is no `%AppData%` branch |
 
-`KWIK_CONFIG_DIR` overrides the directory, which is what a CI job or a second profile wants.
-`kwik cloud status` prints the path it used and the key's fingerprint, so a "which key is this
-machine using?" question is answered by the machine rather than by memory.
+`KWIK_HOME` overrides that directory outright, which is what a CI job or a second profile wants.
+`kwik cloud login` prints the path it wrote; `kwik cloud status` prints the endpoint and the key's
+fingerprint, so a "which key is this machine using?" question is answered by the machine rather than
+by memory.
 
 It deliberately does **not** live in `.kwik/` inside a project: that directory is tracked
 (`.kwik/project.json`) and a credential must never be one `git add -f` away from a repository.
@@ -102,10 +104,12 @@ kwik cloud login                 # writes the new key over the old one — atomi
 kwik cloud status                # the fingerprint changes; that is how you confirm the swap
 ```
 
-There is no logout command and no need for one: the file **is** the session.
+`kwik cloud logout` forgets it — the file is emptied and removed — or delete it by hand; either way
+`kwik cloud status` then exits **3**.
 
 ```bash
-rm ~/.config/kwik/credentials    # Linux — signed out; `kwik cloud status` then exits 3
+kwik cloud logout                # the normal way
+rm ~/.config/kwik/cloud.json     # the same thing by hand (Linux; see the table above)
 ```
 
 ### Keeping it safe

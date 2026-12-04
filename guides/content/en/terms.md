@@ -1,16 +1,15 @@
 ---
 title: Terms
-description: The terms for buying and spending cloud credits. A review draft — not in force, not published.
+description: The terms for buying and spending cloud credits. A review draft — published so it can be read.
 layout: page
-draft: true
 updated: 2026-12-04
 ---
 
-> **Review draft. Not in force, and not published.** This page carries `draft: true`, so no build
-> serves it. Everything below the line marked *decisions already made* is written from the project's
-> own decision log and privacy page; every `TODO` block is a commitment only the owner can make. Remove
-> `draft: true` only after legal review — a page that says "TODO" while a card is being charged is worse
-> than no page at all.
+> **Review draft — published so it can be read, not yet in force.** The cloud is in beta and the stage
+> build sells with a Polar test card, so nothing here is charged to anyone yet. Everything below a line
+> marked *decisions already made* is written from the project's own decision log and privacy page; every
+> `TODO` block is a commitment that has not been made. When the TODOs are answered this page gets an
+> effective date and stops being a draft — until then, treat it as what it says it is.
 
 ## What these terms cover
 

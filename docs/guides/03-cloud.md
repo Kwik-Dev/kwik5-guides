@@ -189,7 +189,7 @@ the runner's own execution limit owns it.
 | endpoint | `POST https://kwik5-cloud-api.kwiksher.workers.dev/mcp` (JSON-RPC: `initialize`, `tools/list`, `tools/call`) — the Worker's own hostname; there is no `api.kwiksher.com` record |
 | auth | the same licence key as a bearer token |
 | discovery | `GET /v1/tools.json` — machine-readable; `GET /v1/skill` — the Markdown an agent reads |
-| local facade | `kwik mcp` over stdio lists the cloud tools and proxies them, so an agent sees one toolbox and does not need to know which tool is paid |
+| local facade | **decided, not built** — `kwik mcp` over stdio would list the cloud tools and proxy them, so an agent sees one toolbox and does not need to know which tool is paid. There is no `mcp` command in the CLI today: [10 — Agents](10-agents.md) has the status, and the `kwik skill` file that exists instead |
 
 Both discovery documents are **generated from one catalogue**, so neither can describe a tool that no
 longer exists. A tool with no worker deployed must answer `tool_unavailable` with the hold released,

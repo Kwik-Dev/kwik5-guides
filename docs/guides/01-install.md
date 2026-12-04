@@ -4,7 +4,7 @@ description: What to install, what it costs in time, and how to install nothing 
 order: 1
 audience: author
 status: decided (D14, D18) — not built
-updated: 2026-11-24
+updated: 2026-12-04
 ---
 
 # Install
@@ -22,7 +22,7 @@ the machine that does local generation, and the outside tools that are not part 
 
 | what | needed for | notes |
 | --- | --- | --- |
-| **`kwik`** | everything that is files and code | one Go binary, ~10 MB; macOS, Linux, Windows |
+| **`kwik`** | everything that is files and code | one Go binary, ~10 MB; macOS and Linux — on Windows it is the Linux build, run **inside WSL** ([Your machine](00-env.md#on-windows-both-halves-are-wsl2)) |
 | **Solar2D Simulator** | playing and building the book | **your download from [solar2d.com](https://solar2d.com/#download)** — `kwik` locates it, never installs it |
 | **A GPU** | local generation, and only that | CUDA or Apple-Silicon MPS; the cloud needs none — sizes in [Machine spec](00-env.md#machine-spec) |
 | **Disk** | local generation, and only that | 12–41 GB of model weights, by the choice in the setup menu — nothing downloads until you pick |
@@ -62,7 +62,7 @@ Every tool, on your machine or in the cloud, with its cost and whether it is bui
 
 | | |
 | --- | --- |
-| OS | macOS (Intel or Apple Silicon), Linux, Windows |
+| OS | macOS (Intel or Apple Silicon), Linux; Windows 11 through WSL — PowerShell and `cmd.exe` are not supported terminals, and the Simulator is the **Windows** one ([Your machine](00-env.md#on-windows-both-halves-are-wsl2)) |
 | Runtime | none — `kwik` is a single Go binary that runs its own Lua |
 | Also needed | the **Solar2D Simulator** (the app your book plays in) — a separate download from [solar2d.com](https://solar2d.com/#download); `kwik` finds it in this order: `--solar2d <path>` → `KWIK_SOLAR2D_PATH` → the path recorded in `.kwik/config` |
 | Not needed to run a book | Python, Node, Docker, a compiler, a GPU — and Python is needed only by `kwik psd new` and `kwik icon`, which `kwik setup` can put in their own venv |

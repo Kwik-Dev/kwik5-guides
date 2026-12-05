@@ -255,3 +255,33 @@ Simulator log has no Lua errors, and the gates pass. The traps that make a page 
 silent — scale, `imgDir`, the movie plugin's resource-relative path, narration stopping in the wrong
 lifecycle hook — are collected in the project template's own `SKILL.md`, which is the skill worth
 installing alongside `kwik5` (see [10 — Agents](10-agents.md)).
+
+## The same calls on a real page
+
+Everything above is generic — a prompt in, a file out. The manual carries the same calls worked through
+on the public reference book [`Kwik-Dev/biscuit-comes-home`](https://github.com/Kwik-Dev/biscuit-comes-home),
+one page per asset class, with every prompt, path, md5 and profile quoted from that repository so you can
+open the file and check the claim:
+
+| asset | worked example | what it settles |
+| --- | --- | --- |
+| image | [Generate: an image](https://kwiksher.com/cloud-sandbox/reference/tutorial/generate_image/) | the technical model *is* the prompt; `subject_ids: []` for a plate; why the 2776 × 1440 bleed is a crop of one enlargement |
+| video | [Generate: a video clip](https://kwiksher.com/cloud-sandbox/reference/tutorial/generate_video/) | the local and delivery profiles side by side, the recorded request body, the chroma probe, the two `plugin.movie` traps |
+| sound effects | [Generate: sound effects](https://kwiksher.com/cloud-sandbox/reference/tutorial/generate_sfx/) | SFX are a file you supply — the CC0 library and its `kwik setup` menu are decided, not built |
+| Cast LoRA | [Generate: a Cast LoRA](https://kwiksher.com/cloud-sandbox/reference/tutorial/generate_lora/) | subject id, trigger and description are three separate things; the eight-view dataset behind an id |
+
+The layer underneath all four — one Fountain script plus one video-direction YAML, and every model,
+layers YAML, PSD, Lua file and request body derived from them — is
+[One script, every asset](https://kwiksher.com/cloud-sandbox/reference/tutorial/generate_pipeline/).
+That is what makes the prompts above quotable rather than invented: none of them is authored twice.
+
+The plate, the page it becomes, a frame of the clip, and the eight views a LoRA is trained on — all from
+that book, all committed:
+
+{{< artifact src="img/biscuit/p2-art-bg.jpg" caption="**The plate** — `Photoshop/biscuit/p2/art/bg.png`, the porch with no characters in it. This is what `## Plate Prompt` and `subject_ids: []` produce: a background, not a scene. The 2776 × 1440 bleed the device sees is a crop of one enlargement of this frame, never a mirror or a repeat." >}}
+
+{{< artifact src="img/biscuit/p2-page.jpg" caption="**The page** — the same plate with two keyed sprites and a caption layer on top. The characters were never in the render above; they arrive as cut-outs placed by `page.layers.yaml`. That split is what keeps a character consistent while the background changes." >}}
+
+{{< artifact src="img/biscuit/bounds-out.jpg" caption="**A frame of the clip** — `out/biscuit-bounds-out/`, the puppy bounding out of the grass. Its `meta.json` records the take that was chosen, the batch it came from, and the local profile it ran on: `wan22-14b-i2v`, 512 × 288, 25 frames, 4 steps, 110.6 s." >}}
+
+{{< artifact src="img/biscuit/cast-biscuit-views.png" caption="**The eight views** — one character's reference set (`docs/evidence/cast_biscuit.png`), the input a Cast LoRA is trained on and the thing an identity check compares a page render against. The order is fixed: face forward, body front, face three-quarter, body three-quarter, face profile, body side, body back, detail outfit." >}}

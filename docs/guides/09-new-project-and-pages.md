@@ -173,8 +173,13 @@ That is the whole reason a book can live on GitHub:
   error. `kwik page remove` / `kwik book remove` delete the files *and* the list entry, where `rm` leaves
   the entry behind — the same dangling state from the other side.
 - **Nothing is hidden in the tree except `.kwik/`.** `.kwik/project.json` records the pins (template
-  commit, plugin tag) and is tracked on purpose; `.kwik/logs/` is added to `.gitignore` by `kwik run`, so
-  running the book does not dirty `git status`.
+  commit, plugin tag) and is meant to be tracked; `.kwik/logs/` is added to `.gitignore` by `kwik run`, so
+  running the book does not dirty `git status`. What the file holds — every field, and the v1 → v2
+  migration — is in the manual: [Kwik CLI → Configuration
+  files](https://kwiksher.com/cloud-sandbox/reference/kwik_cli/configuration/).
+  One caveat worth knowing today: the project template's `.gitignore` ignores `.kwik/` wholesale, so a
+  fresh `kwik new` does **not** commit the manifest; `git add -f .kwik/project.json` until that line is
+  narrowed to the generated subdirectories.
 
 So the practical rule for a shared book is not "pick one tool". It is: **commit after each tool run**. `git status`
 right after a publish, or a `kwik page add`, lists precisely the files that changed — that diff is the

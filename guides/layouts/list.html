@@ -1,9 +1,15 @@
 {{ define "main" }}
 {{ $guides := partial "guides.html" . }}
-<article class="page-head">
-  <h1>{{ .Title | default (i18n "guides.title") }}</h1>
-  {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}
-  {{ with .Content }}<div class="page-body">{{ . }}</div>{{ end }}
-</article>
-{{ partial "guide-list.html" $guides }}
+<div class="doc-layout">
+  {{ partial "guide-sidebar.html" . }}
+
+  <article class="doc">
+    <header class="doc-head">
+      <h1>{{ .Title | default (i18n "guides.title") }}</h1>
+      {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}
+    </header>
+    {{ with .Content }}<div class="doc-body">{{ . }}</div>{{ end }}
+    {{ partial "guide-list.html" $guides }}
+  </article>
+</div>
 {{ end }}

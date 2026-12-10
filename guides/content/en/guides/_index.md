@@ -12,13 +12,28 @@ shots**: `kwik skill install` drops a `SKILL.md` in your agent's skill directory
 knows the pipeline, the prices and the gates before you ask it for anything. You write one file; the
 agent runs the rest and tells you what each step cost.
 
-| # | shot | the command | what exists after it |
-|---|---|---|---|
-| 1 | hand the agent the contract | `kwik skill install --for claude` (`--for pi`, `codex`, `cursor`) | `SKILL.md` + `tools.json` in that agent's skill directory, from the binary, no network |
-| 2 | create the project | `kwik new my-book && cd my-book` | the template, the Kwik plugin modules for your platform, `.kwik/project.json` |
-| 3 | write the source | `book.fountain` — one scene per page, cast as `@tags` | the **only** file a human edits; every other file is generated from it |
-| 4 | generate the images | the four `kwik script run` chains below | `page.psd` per page, art at 1920 × 1280, and the whole `Solar2D/App/<book>/` tree |
-| 5 | run it | `kwik asset check && kwik run` | the book, open in the Solar2D Simulator |
+1. **Hand the agent the contract** — `kwik skill install --for claude`, or `--for pi`, `codex`,
+   `cursor`.
+
+   → `SKILL.md` and `tools.json` in that agent's skill directory, written from the binary: no
+   network, no key.
+
+2. **Create the project** — `kwik new my-book && cd my-book`
+
+   → the template, the Kwik plugin modules for your platform, `.kwik/project.json`.
+
+3. **Write the source** — `book.fountain`, one scene per page, cast as `@tags`
+   ([the format below](#3--the-fountain-scene)).
+
+   → the **only** file a human edits. Everything else is generated from it.
+
+4. **Generate the images** — the four `kwik script run` chains, [in order](#4--the-four-chains-in-this-order).
+
+   → `page.psd` per page, art at 1920 × 1280, and the whole `Solar2D/App/<book>/` tree.
+
+5. **Run it** — `kwik asset check && kwik run`
+
+   → the book, open in the Solar2D Simulator.
 
 ### 3 — the Fountain scene
 

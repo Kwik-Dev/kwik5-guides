@@ -9,16 +9,7 @@
 {{ end }}
 
 <div class="doc-layout">
-  <aside class="doc-sidebar" aria-label="All guides">
-    <a class="sidebar-home" href="{{ "guides/" | relURL }}">{{ i18n "guides.all" }}</a>
-    <ol class="sidebar-list">
-      {{ range $guides }}
-        <li{{ if eq .RelPermalink $.RelPermalink }} class="is-current" aria-current="page"{{ end }}>
-          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-        </li>
-      {{ end }}
-    </ol>
-  </aside>
+  {{ partial "guide-sidebar.html" . }}
 
   <article class="doc">
     <header class="doc-head">

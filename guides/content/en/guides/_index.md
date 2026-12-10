@@ -42,6 +42,13 @@ agent runs the rest and tells you what each step cost.
 
    → `page.psd` per page, art at 1920 × 1280, and the whole `Solar2D/App/<book>/` tree.
 
+   This is also the only shot that can cost money, and the two backends are paid for differently.
+   **Local** is free: `kwik setup` installs the Guaardvark `cloud-plus` backend on your own machine
+   and nothing asks for a key ([04 — The local backend](04-local-backend.md)). **Cloud** spends
+   credits against your **Kwik Cloud licence key**, so set it once, before the first cloud render:
+   `kwik cloud login`, then paste the key at the prompt — it is not echoed, so it stays out of your
+   shell history. Keys, the beta endpoint and what a refusal means: [03 — The cloud](03-cloud.md).
+
 6. **Run it** — `kwik asset check && kwik run`
 
    → the book, open in the Solar2D Simulator.

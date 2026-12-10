@@ -111,6 +111,7 @@ After editing the Fountain, re-run `kwik script run fountain2pages --check`: it 
 ### Then the reference pages
 
 | you are | read |
+|---|---|
 | a person doing one page by hand, with the price of every step | [02 — Your first page](02-first-book.md) |
 | an agent generating art and video | [11 — Assets](11-assets.md) |
 | setting an agent up | [10 — Agents](10-agents.md) |

@@ -46,6 +46,41 @@ agent runs the rest and tells you what each step cost.
 
    → the book, open in the Solar2D Simulator.
 
+### Ask the agent for the rest
+
+`kwik` is a CLI; the agent is the operator. Step 2 installs the skill that tells it what the pipeline
+is, what costs credits and which gates are hard, so after that the prompt is the interface — you
+describe the book, the agent runs shots 3 to 6 and reports what each one produced.
+
+**Start a book.** Give it the story and the cast, and ask it to stop before spending:
+
+```text
+Use the kwik skill. Create a book called biscuit-comes-home in ~/books, then write
+book.fountain for six pages: Biscuit the cat comes home through the rain, one scene per page.
+Cast the cat as @biscuit and the cottage as @cottage. Stop before anything that costs credits,
+and show me the plan first.
+```
+
+**Generate the pages.** Name the machine, not the commands — the skill knows the order:
+
+```text
+Render the pages of biscuit-comes-home on the local backend. Run the four kwik script runs in
+order — fountain2pages, create_layered_psd, layers2lua, render_pages. Dry-run anything that can
+spend credits, and ask me before you spend.
+```
+
+**Run it and check it.** Ask for the gates in the same breath as the launch:
+
+```text
+Build biscuit-comes-home and open it in the Solar2D Simulator. Then run kwik asset check and
+fountain2pages --check, and tell me which pages are still missing art.
+```
+
+None of that is magic: each prompt maps to a shot above, and the three things that keep an agent
+honest are in the skill, not in the wording — it prices a job before it spends, it refuses a `@tag`
+it cannot resolve, and it edits the source (`book.fountain`) rather than the generated
+`Solar2D/App/` tree.
+
 ### 4 — the Fountain scene
 
 ```fountain

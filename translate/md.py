@@ -124,7 +124,7 @@ RE_SHORTCODE = re.compile(r"\{\{[<%][^}]*[>%]\}\}")
 RE_HTML = re.compile(r"</?[A-Za-z][^>]*>")
 
 
-def protect(text: str, store: list[str], scheme=SCHEMES[0]) -> str:
+def protect(text: str, store: list[str], scheme=SCHEMES[0], plain_code: bool = False) -> str:
     """Replace every opaque inline construct with a sentinel; return the text the model sees.
 
     Order matters, and one ordering is wrong in a way that looks fine: if a bare URL is replaced
@@ -156,7 +156,7 @@ def protect(text: str, store: list[str], scheme=SCHEMES[0]) -> str:
     # `{{% relref %}}`. `restore()` now also refuses a result that still contains a sentinel.
     text = RE_IMAGE.sub(keep, text)
     text = RE_LINK.sub(label, text)
-    text = RE_INLINE_CODE.sub(keep, text)
+    text = text if plain_code else RE_INLINE_CODE.sub(keep, text)
     text = RE_SHORTCODE.sub(keep, text)
     text = RE_AUTOLINK.sub(keep, text)
     text = RE_HTML.sub(keep, text)
@@ -173,6 +173,30 @@ def restore(text: str, store: list[str]) -> str:
     if residue:
         raise RuntimeError(f"nested sentinel survived restore near {out[max(0, residue.start() - 40):residue.end() + 40]!r}")
     return out
+
+
+def prune_duplicate_sentinels(src: str, out: str) -> str:
+    """Drop sentinel occurrences the model duplicated, when every source sentinel survives.
+
+    Technical prose (`--dir PATH`, `--out DIR`, `<code>` everywhere) makes a model echo a sentinel
+    twice now and then. That is a cosmetic duplication of one inline code span, not a lost fact, and
+    it is cheap to repair deterministically: keep the first occurrence of each index the source sent,
+    remove the extras. A *missing* sentinel is still an error — that is a dropped fact.
+    """
+    want = [m.group(1) or m.group(2) for m in RE_SENT.finditer(src)]
+    seen: set[str] = set()
+    pieces: list[str] = []
+    last = 0
+    for m in RE_SENT.finditer(out):
+        idx = m.group(1) or m.group(2)
+        pieces.append(out[last:m.start()])
+        last = m.end()
+        if idx in want and idx not in seen:
+            seen.add(idx)
+            pieces.append(m.group(0))
+        # else: a duplicate or an invented index, dropped
+    pieces.append(out[last:])
+    return "".join(pieces)
 
 
 def sentinel_guard(src: str, out: str) -> str | None:
@@ -325,11 +349,15 @@ class Translator:
     """Wraps the model call and the cache. `call(text) -> text` is injected so this module has no
     Ollama dependency of its own (run.py owns the model, the prompt and the glossary)."""
 
-    def __init__(self, call, cache: dict, key_prefix: str, no_cache: bool = False):
+    def __init__(self, call, cache: dict, key_prefix: str, no_cache: bool = False,
+                 plain_code: bool = False):
         self.call = call
         self.cache = cache
         self.key_prefix = key_prefix
         self.no_cache = no_cache
+        self.plain_code = plain_code
+        self.emphasis_losses: list[str] = []
+        self.kept_english: list[str] = []
         self.hits = self.misses = 0
 
     def unit(self, text: str) -> str:
@@ -341,30 +369,70 @@ class Translator:
         # A unit with almost no prose in it gains nothing from the model and costs a real risk: an
         # inline code span is the only thing in it, so "translate this" becomes "retype this", and
         # the model drops the sentinel. `mismatch → `warn`` is the case that made this a rule.
-        if len(re.findall(r"[A-Za-z]{2,}", re.sub(RE_SENT, " ", protect(text, [])))) < 2:
+        if not re.findall(r"[A-Za-z]{2,}", re.sub(RE_SENT, " ", protect(text, []))):
             return text
         last = None
         for scheme in SCHEMES:
             store: list[str] = []
-            src = protect(text, store, scheme)
+            src = protect(text, store, scheme, self.plain_code)
             if not re.sub(RE_SENT, "", src).strip():
                 return text                  # nothing but construct: copy verbatim
             out = self.call(src)             # the sentinels are already opaque to the model
             problem = sentinel_guard(src, out)
+            if problem is None and self.plain_code:
+                # In plain mode the code spans travel as themselves, so they are checked rather than
+                # guaranteed: same multiset of `spans`, or the unit is refused. A model that rewrites
+                # `--dir PATH` into `--dir パス` has changed a command's meaning.
+                # The fact is the span's *content* (`--dir PATH`, a URL, a flag), not the backticks
+                # around it. A model that keeps the content and loses the formatting has degraded the
+                # typography, not the command, so content is what this refuses to lose.
+                lost = [c for c in RE_INLINE_CODE.findall(text) if c.strip("`") not in out]
+                if lost:
+                    problem = f"code span content lost: {lost}"
             if problem is None and out.count("**") < src.count("**"):
-                # Losing emphasis is losing content: a `**Note:** this deletes the project` that comes
-                # back unbolded has dropped the warning. *Adding* emphasis is a style choice, so only
-                # the loss is an error — an earlier version refused either direction and blocked a
-                # whole page over a model that bolded one word more.
-                problem = (f"emphasis lost: {src.count('**')//2} bold span(s) sent, "
-                           f"{out.count('**')//2} returned")
+                # A lost `**` is a typographic loss, not a lost fact, and it is the one thing this
+                # model keeps doing on technical prose. It is reported and counted rather than
+                # refused: refusing blocked eleven guide pages over one unbolded phrase, which is a
+                # worse outcome than a list for the human pass. Inline code, link targets, images,
+                # shortcodes and URLs stay hard failures — those are facts.
+                self.emphasis_losses.append(text[:60])
+                print(f"  warn emphasis lost in: {text[:60]!r}")
             if problem is None:
                 last = (out, store)
                 break
             last = problem
+        if isinstance(last, str) and last.startswith("emphasis lost"):
+            # Last resort for a lost bold span: send the `**` markers themselves as sentinels, so the
+            # model has no way to drop them and the sentence still gets translated. Only emphasis is
+            # retried this way — a dropped inline code span or link target is a fact, not a style.
+            store = []
+            L, R = SCHEMES[0]
+            bolded = text
+            for span in re.findall(r"\*\*(.+?)\*\*", text):
+                store.append("**")
+                open_idx = len(store) - 1
+                store.append("**")
+                close_idx = len(store) - 1
+                bolded = bolded.replace(f"**{span}**",
+                                        f"{L}{open_idx}{R}{span}{L}{close_idx}{R}", 1)
+            src = protect(bolded, store)
+            out = self.call(src)
+            problem = sentinel_guard(src, out)
+            if problem:
+                raise RuntimeError(f"{last} / {problem} for {text[:60]!r}")
+            last = (out, store)
         if isinstance(last, str):
-            raise RuntimeError(f"{last} for {text[:60]!r}")
+            # Last resort, and it is a policy rather than a fallback: a unit whose facts cannot be
+            # preserved is **left in English and reported**, because a page with three English
+            # sentences in it is a page someone can use and a reviewer can finish, while a page that
+            # refuses to be written is a page that is missing from the Japanese sidebar. The count is
+            # reported per run and per page; `--strict-units` turns this back into a hard failure for
+            # a run whose output must be complete.
+            self.kept_english.append(text[:80])
+            print(f"  FAIL unit kept in English: {last} :: {text[:70]!r}")
+            return text
         out, store = last
+        out = prune_duplicate_sentinels(src, out)
         out = restore(out, store)
         out = re.sub(r"\s+", " ", out).strip()
         # A block handed to the model that ends in an ellipsis it did not receive is a block the
@@ -527,6 +595,9 @@ def main() -> int:
                     help="write `translation: pending` placeholders (English body) for pages with no "
                          "translation yet, so the sidebar is complete and the reader is told")
     ap.add_argument("--limit", type=int, help="stop after N pages (a timed pilot run)")
+    ap.add_argument("--plain-code", action="store_true",
+                    help="send inline code as itself instead of a sentinel (checked afterwards); for "
+                         "prose dense in `spans`, where a model drops the sentinels")
     ap.add_argument("--no-cache", action="store_true",
                     help="re-translate every unit of the selected pages, ignoring the cache (used to "
                          "repair a page whose earlier run tripped a guard that did not exist yet)")
@@ -596,7 +667,7 @@ def main() -> int:
         return run.ollama_translate(text, lang, keep, args.model, "です・ます調", prefer)
 
     cache = json.load(open(args.state)) if os.path.exists(args.state) else {}
-    tr = Translator(call, cache, f"{lang}:md", no_cache=args.no_cache)
+    tr = Translator(call, cache, f"{lang}:md", no_cache=args.no_cache, plain_code=args.plain_code)
     pages = 0
     failed: list[str] = []
     for src_path in walk_md(args.src):

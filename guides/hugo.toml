@@ -90,13 +90,25 @@ defaultContentLanguageInSubdir = false
   # local mount: editing the manual edits the site, with no cross-repo dependency and
   # no checkout to keep in sync. It stays a mount rather than a move because the pages
   # are numbered `NN-name.md` and `README.md` is the index, not a page.
+  # The guides are numbered `NN-name.md` and translated by filename (`NN-name.ja.md`), so each
+  # language mounts only its own half of the same directory. The glob has to be that specific:
+  # `[0-9][0-9]-*.md` also matches `01-install.ja.md`, and the English page would then render its own
+  # translation's front matter.
   [[module.mounts]]
     source = '../docs/guides'
     target = 'content/guides'
-    # guides are numbered NN-name.md; README.md is the repo's index, not a page.
+    # README.md is the repository's index, not a page.
     files = ['[0-9][0-9]-*.md']
+    excludeFiles = ['**/*.ja.md']
     [module.mounts.sites.matrix]
       languages = ['en']
+
+  [[module.mounts]]
+    source = '../docs/guides'
+    target = 'content/guides'
+    files = ['[0-9][0-9]-*.ja.md']
+    [module.mounts.sites.matrix]
+      languages = ['ja']
 
   [[module.mounts]]
     source = 'data'

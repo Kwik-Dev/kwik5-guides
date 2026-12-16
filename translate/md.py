@@ -68,7 +68,10 @@ FM_PROSE = ("title", "description", "lede", "summary")
 
 # ---------------------------------------------------------------- front matter
 
-FM_RE = re.compile(r"\A---[ \t]*\n(.*?)\n---[ \t]*\n", re.S)
+# The closing delimiter may be the last byte of the file (five pages in the manual end there), so
+# `\Z` is as valid as a newline. Without it, "no front matter" is the reading for exactly those
+# pages, and a stub written for them gets a second front-matter block on top of the first.
+FM_RE = re.compile(r"\A---[ \t]*\n(.*?)\n---[ \t]*(?:\n|\Z)", re.S)
 
 
 def split_front_matter(text: str) -> tuple[list[tuple[str, str]], str]:
@@ -136,22 +139,40 @@ def protect(text: str, store: list[str], scheme=SCHEMES[0]) -> str:
         return f"{left}{len(store) - 1}{right}"
 
     def label(m):
+        # A label that is a path or an identifier — `[dev/design/project_model/assets/audio.md]` —
+        # is not prose, and asking the model to translate it invites it to rewrite or drop the
+        # target. The whole link stays opaque; anything else keeps its label translatable.
+        if re.fullmatch(r"\S+", m.group(1)) and re.search(r"[/.]", m.group(1)):
+            store.append(m.group(0))
+            return f"{left}{len(store) - 1}{right}"
         # the label is prose and is translated by the caller; the target is opaque
         store.append(m.group(2))
         return f"[{m.group(1)}]({left}{len(store) - 1}{right})"
 
-    text = RE_INLINE_CODE.sub(keep, text)
+    # Links and images FIRST. Their target may contain a shortcode, an inline code span or a URL,
+    # and if any of those were replaced first the link handler would wrap an existing sentinel in
+    # another one — which restores to a sentinel, not to the URL, and ships a page whose links read
+    # `[Buy Product](0)`. That is not hypothetical: it happened on manual pages that link through
+    # `{{% relref %}}`. `restore()` now also refuses a result that still contains a sentinel.
     text = RE_IMAGE.sub(keep, text)
+    text = RE_LINK.sub(label, text)
+    text = RE_INLINE_CODE.sub(keep, text)
     text = RE_SHORTCODE.sub(keep, text)
     text = RE_AUTOLINK.sub(keep, text)
-    text = RE_LINK.sub(label, text)
     text = RE_HTML.sub(keep, text)
     text = RE_URL.sub(keep, text)
     return text
 
 
 def restore(text: str, store: list[str]) -> str:
-    return RE_SENT.sub(lambda m: store[int(m.group(1) or m.group(2))], text)
+    out = RE_SENT.sub(lambda m: store[int(m.group(1) or m.group(2))], text)
+    # A sentinel that survives restoration means one was nested inside another's stored text — the
+    # failure mode above. Refuse it here as well as in the guard, because the count can match while
+    # the mapping is wrong.
+    residue = RE_SENT.search(out)
+    if residue:
+        raise RuntimeError(f"nested sentinel survived restore near {out[max(0, residue.start() - 40):residue.end() + 40]!r}")
+    return out
 
 
 def sentinel_guard(src: str, out: str) -> str | None:
@@ -168,7 +189,10 @@ def sentinel_guard(src: str, out: str) -> str | None:
 # ---------------------------------------------------------------- block parsing
 
 RE_FENCE = re.compile(r"^\s*(`{3,}|~{3,})")
-RE_HEADING = re.compile(r"^(#{1,6})(\s+)(.*)$")
+# Up to three leading spaces is still an ATX heading in CommonMark, and the manual uses two
+# (`  ### Layer copy`). Without the prefix group those lines looked like paragraphs, got merged
+# with their neighbours and came back as invented structure.
+RE_HEADING = re.compile(r"^( {0,3})(#{1,6})(\s+)(.*)$")
 RE_TABLE = re.compile(r"^\s*\|")
 RE_TABLE_DELIM = re.compile(r"^\s*\|(\s*:?-{2,}:?\s*\|)+\s*$")
 RE_LIST = re.compile(r"^(\s*)([-*+]|\d+[.)])(\s+)(.*)$")
@@ -236,8 +260,12 @@ def blocks(body: str) -> list[tuple[str, object]]:
             continue
         if RE_LIST.match(line) or RE_FOOTNOTE.match(line):
             j = i + 1
-            # continuation: indented, or a wrapped line that is not itself a block start
+            # Continuation lines are prose and are translated with the item — but one that is
+            # indented by four or more spaces is a code block or a preformatted label, not prose.
+            # Translating it loses the indentation, and `    #### Windows` (a code block in the
+            # manual) came back as a real heading, changing the page's structure.
             while (j < len(lines) and lines[j].strip()
+                   and not re.match(r"^(?: {4,}|\t)", lines[j])
                    and (lines[j].startswith(("  ", "\t")) or not is_block_start(lines[j]))):
                 j += 1
             out.append(("list", lines[i:j]))
@@ -247,8 +275,8 @@ def blocks(body: str) -> list[tuple[str, object]]:
             out.append(("raw", line))
             i += 1
             continue
-        if re.match(r"^(<|[=*-]{3,}\s*$|\[!\[)", line.strip()):
-            out.append(("raw", line))
+        if re.match(r"^(<|[=*-]{3,}\s*$|\[!\[)", line.strip()) or re.match(r"^(?: {4,}|\t)", line):
+            out.append(("raw", line))     # raw HTML, a rule, a standalone image, an indented block
             i += 1
             continue
         j = i
@@ -297,18 +325,24 @@ class Translator:
     """Wraps the model call and the cache. `call(text) -> text` is injected so this module has no
     Ollama dependency of its own (run.py owns the model, the prompt and the glossary)."""
 
-    def __init__(self, call, cache: dict, key_prefix: str):
+    def __init__(self, call, cache: dict, key_prefix: str, no_cache: bool = False):
         self.call = call
         self.cache = cache
         self.key_prefix = key_prefix
+        self.no_cache = no_cache
         self.hits = self.misses = 0
 
     def unit(self, text: str) -> str:
         h = sha(text)
         key = f"{self.key_prefix}:{h}"
-        if key in self.cache and self.cache[key].get("dst"):
+        if not self.no_cache and key in self.cache and self.cache[key].get("dst"):
             self.hits += 1
             return self.cache[key]["dst"]
+        # A unit with almost no prose in it gains nothing from the model and costs a real risk: an
+        # inline code span is the only thing in it, so "translate this" becomes "retype this", and
+        # the model drops the sentinel. `mismatch → `warn`` is the case that made this a rule.
+        if len(re.findall(r"[A-Za-z]{2,}", re.sub(RE_SENT, " ", protect(text, [])))) < 2:
+            return text
         last = None
         for scheme in SCHEMES:
             store: list[str] = []
@@ -317,6 +351,13 @@ class Translator:
                 return text                  # nothing but construct: copy verbatim
             out = self.call(src)             # the sentinels are already opaque to the model
             problem = sentinel_guard(src, out)
+            if problem is None and out.count("**") < src.count("**"):
+                # Losing emphasis is losing content: a `**Note:** this deletes the project` that comes
+                # back unbolded has dropped the warning. *Adding* emphasis is a style choice, so only
+                # the loss is an error — an earlier version refused either direction and blocked a
+                # whole page over a model that bolded one word more.
+                problem = (f"emphasis lost: {src.count('**')//2} bold span(s) sent, "
+                           f"{out.count('**')//2} returned")
             if problem is None:
                 last = (out, store)
                 break
@@ -345,6 +386,11 @@ def translate_markdown(text: str, tr: Translator, lang: str, model: str) -> str:
     fm_lines, body = split_front_matter(text)
     out_fm: list[str] = []
     for line, key in fm_lines:
+        # The translation's own record is generated, never inherited: a `translation: pending` stub
+        # read back in would otherwise be copied through and appended to, leaving two `translation:`
+        # keys in one front matter — which YAML resolves silently and a reviewer cannot see.
+        if key in ("translation", "translation_note", "translated_model", "source_hash", "translated_at"):
+            continue
         if key in FM_PROSE:
             prefix, quote, value = fm_value(line)
             if value.strip():
@@ -356,7 +402,7 @@ def translate_markdown(text: str, tr: Translator, lang: str, model: str) -> str:
     for kind, payload in blocks(body):
         if kind == "heading":
             m = RE_HEADING.match(payload)
-            out_body.append(m.group(1) + m.group(2) + tr.unit(m.group(3).strip()))
+            out_body.append(m.group(1) + m.group(2) + m.group(3) + tr.unit(m.group(4).strip()))
         elif kind == "para":
             out_body.append(tr.unit(" ".join(p.strip() for p in payload)))
         elif kind == "list":
@@ -394,6 +440,14 @@ def translate_markdown(text: str, tr: Translator, lang: str, model: str) -> str:
             out_body.extend(payload)
 
     body_text = "\n".join(out_body)
+
+    # Last line of defence before a page is written: no sentinel may survive into the document. A
+    # `(<<1>>)` shipped once because the unit was cached from a run that predates the guard, so the
+    # check belongs at the point of writing, not only at the point of translating.
+    residue = RE_SENT.search(body_text) or re.search(r"<<\d+>>|\ue000", "\n".join(out_fm) + body_text)
+    if residue:
+        raise RuntimeError(f"sentinel residue in the rendered page near "
+                           f"{body_text[max(0, residue.start() - 40):residue.end() + 40]!r}")
 
     # the record CI reads: a hash of the English body, and how it was produced
     h = sha(body)
@@ -441,11 +495,17 @@ def check_pair(src_path: str, dst_path: str) -> list[str]:
 
 # ---------------------------------------------------------------- cli
 
-def walk_md(root: str):
+def walk_md(root: str, skip_suffix: str = ".ja.md"):
+    """Every English page under `root`.
+
+    `skip_suffix` is not cosmetic: in manual mode the translated files live in the same tree, so a
+    walk that yields them too writes `page.ja.ja.md`, and the next run writes `page.ja.ja.ja.md`.
+    That happened once — 131 files deep — before the guard.
+    """
     for dirpath, dirnames, filenames in os.walk(root):
         dirnames[:] = [d for d in dirnames if not d.startswith(".")]
         for f in sorted(filenames):
-            if f.endswith(".md"):
+            if f.endswith(".md") and not f.endswith(skip_suffix):
                 yield os.path.join(dirpath, f)
 
 
@@ -467,6 +527,9 @@ def main() -> int:
                     help="write `translation: pending` placeholders (English body) for pages with no "
                          "translation yet, so the sidebar is complete and the reader is told")
     ap.add_argument("--limit", type=int, help="stop after N pages (a timed pilot run)")
+    ap.add_argument("--no-cache", action="store_true",
+                    help="re-translate every unit of the selected pages, ignoring the cache (used to "
+                         "repair a page whose earlier run tripped a guard that did not exist yet)")
     args = ap.parse_args()
 
     lang = args.lang
@@ -493,6 +556,9 @@ def main() -> int:
                 kept += 1
                 continue
             text = open(src_path).read()
+            if not text.strip():
+                print(f"  skip {rel} (empty)")
+                continue
             fm_lines, body = split_front_matter(text)
             stub_fm = [line for line, _k in fm_lines]
             stub_fm += ["translation: pending", "translation_note: English body; Japanese pending"]
@@ -530,7 +596,7 @@ def main() -> int:
         return run.ollama_translate(text, lang, keep, args.model, "です・ます調", prefer)
 
     cache = json.load(open(args.state)) if os.path.exists(args.state) else {}
-    tr = Translator(call, cache, f"{lang}:md")
+    tr = Translator(call, cache, f"{lang}:md", no_cache=args.no_cache)
     pages = 0
     failed: list[str] = []
     for src_path in walk_md(args.src):

@@ -28,9 +28,6 @@ defaultContentLanguageInSubdir = false
   locale = 'en-US'
   weight = 1
 
-  [languages.en.params]
-    switchLabel = '日本語'
-
 # Japanese, beside English at /ja/ (decisions.md D24). The English URLs stay exactly where they are:
 # defaultContentLanguageInSubdir is false and must stay false — flipping it moves /, /about/,
 # /credits/ and /guides/, including the credits page a Worker 402 points at.
@@ -38,9 +35,6 @@ defaultContentLanguageInSubdir = false
   label = '日本語'
   locale = 'ja-JP'
   weight = 2
-
-  [languages.ja.params]
-    switchLabel = 'English'
 
 [build]
   writeStats = false

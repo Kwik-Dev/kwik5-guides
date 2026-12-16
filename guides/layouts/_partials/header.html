@@ -23,10 +23,12 @@
     <a href="{{ "reference/" | relURL }}">{{ i18n "nav.reference" }}</a>
   </nav>
 
-  {{ with .Translations }}
-    {{ range . }}
-      <a class="nav-lang" href="{{ .RelPermalink }}" hreflang="{{ .Language.Locale }}" lang="{{ .Language.Lang }}">{{ .Language.Params.switchLabel }}</a>
-    {{ end }}
+  {{/* The label names the language you would switch TO — the target language's own name: `日本語`
+       on the English page, `English` on the Japanese one. Reading a per-language `switchLabel` param
+       inverted this: on the English page the target is `ja`, so ja's label ("English") was rendered
+       on the English page. `.Language.Label` cannot invert, and stays right with a third language. */}}
+  {{ range .Translations }}
+    <a class="nav-lang" href="{{ .RelPermalink }}" hreflang="{{ .Language.Locale }}" lang="{{ .Language.Lang }}">{{ .Language.Label }}</a>
   {{ end }}
 
   {{ with site.Params.githubURL }}

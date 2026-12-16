@@ -1,0 +1,22 @@
+{{- /*
+  A URL inside the published manual, in the reader's language.
+
+  The manual is not part of Hugo's content graph here: `deploy/site.sh` builds the other
+  repository and rsyncs it to `/reference/`, with the Japanese tree at `/reference/ja/`
+  (the manual translates by filename, so its language prefix is its own, not Hugo's
+  `/ja/`). `relLangURL "reference/"` would therefore produce `/ja/reference/`, which is a
+  404 — the prefix and the path are in a different order from this site's.
+
+  Usage: {{ partial "reference-url.html" "" }}      → /cloud-sandbox/reference/ or …/reference/ja/
+         {{ partial "reference-url.html" "oss/" }}  → …/reference/oss/  (see the note below)
+
+  Only the tree that exists in that language is offered by callers: `oss/`, `dev/` and
+  `Photoshop/` are English by decision (D24), so a link to them passes no subpath and the
+  header and footer keep to the manual's own front page, which is translated.
+*/ -}}
+{{- $sub := . | default "" -}}
+{{- $prefix := "reference/" -}}
+{{- if ne site.Language.Lang "en" -}}
+  {{- $prefix = printf "reference/%s/" site.Language.Lang -}}
+{{- end -}}
+{{- return (printf "%s%s" $prefix $sub | relURL) -}}

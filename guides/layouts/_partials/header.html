@@ -18,9 +18,9 @@
     {{ range slice "credits" "about" "guides" }}
       <a href="{{ partial "lang-url.html" . }}">{{ i18n (printf "nav.%s" .) }}</a>
     {{ end }}
-    {{/* The manual is published by deploy/site.sh at /reference/, outside Hugo's content graph, and
-         it exists in English only — so it is deliberately not language-scoped. */}}
-    <a href="{{ "reference/" | relURL }}">{{ i18n "nav.reference" }}</a>
+    {{/* The manual is published by deploy/site.sh at /reference/, outside Hugo's content graph, so
+         its language prefix is its own: /reference/ja/, not /ja/reference/. */}}
+    <a href="{{ partial "reference-url.html" "" }}">{{ i18n "nav.reference" }}</a>
   </nav>
 
   {{/* The label names the language you would switch TO — the target language's own name: `日本語`

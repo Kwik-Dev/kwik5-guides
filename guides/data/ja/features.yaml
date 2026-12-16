@@ -1,6 +1,7 @@
-# Japanese copy. Machine translation (qwen3.8:27b-mlx) — human review pending.
+# Japanese copy. Machine translation (gemma4:26b-mlx) — human review pending.
 # Structure mirrors data/en/features.yaml; comments there are the source of truth.
 
+---
 steps:
 - title: Photoshopで描く
   body: ページはPSDファイルで、レイヤーごとにグループ化されています。新しいツールの学習や、複雑なエクスポート手順は不要です。

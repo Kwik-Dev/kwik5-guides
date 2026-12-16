@@ -15,11 +15,11 @@ tools:
   credits: 1
   unit: 1分あたりの単価
 - name: BGM (music_bed)
-  key: BGM
+  key: music_bed
   credits: 1
   unit: 1分あたりの単価
 - name: ビデオクリップ (video_clip)
-  key: ビデオクリップ
+  key: video_clip
   credits: 5
   unit: 出力1秒あたりの
 - name: Cast LoRAトレーニング (cast_train)
@@ -27,7 +27,7 @@ tools:
   credits: 40
   note: 1つの被写体を一度学習させるだけで、あらゆるページで再利用できます
 - name: アップスケール
-  key: アップスケール
+  key: upscale
   credits: 1
   note: 画像ごとにクラウドエンジンを使用します。ローカルでのアップスケールは無料です。
 book:

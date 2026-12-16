@@ -52,6 +52,12 @@ OLLAMA = os.environ.get("OLLAMA_HOST", "http://localhost:11434")
 
 LANG_NAMES = {"ja": "Japanese", "pt-BR": "Brazilian Portuguese"}
 
+# YAML leaves that name a thing rather than describe it: copied, never translated.
+IDENTIFIER_KEYS = {
+    "key", "id", "slug", "url", "href", "src", "path", "file", "api",
+    "email", "identifier", "anchor", "ref", "version", "commit", "sha",
+}
+
 # UI strings must stay short enough not to break a button; characters, not bytes.
 MAXLEN = {"ui": 24, "nav": 16}
 
@@ -159,6 +165,15 @@ def flatten_yaml(path: str, prefix: str) -> list[tuple[str, str, str]]:
             for i, v in enumerate(node):
                 walk(v, f"{path_}[{i}]")
         elif isinstance(node, str) and node.strip():
+            # Identifiers are not prose. A `key:` is what the templates index by
+            # (`mul (index $price .key) .qty` on the credits page), a URL is what a button opens,
+            # an `id` is what links to it — none of them can be translated, and the model will
+            # translate them anyway if asked: `music_bed` came back as BGM and took the stage build
+            # down. They are copied from the English source by construction, so they never become
+            # units at all.
+            leaf = re.split(r"[.\[\]]+", path_)[-1]
+            if leaf in IDENTIFIER_KEYS:
+                return
             kind = "ui" if path_.endswith((".tag", ".title")) else "prose"
             units.append((path_, node, kind))
 
@@ -329,6 +344,15 @@ def check(lang: str) -> list[str]:
         for k in loc_units:
             if k not in en_units:
                 problems.append(f"{name}: unit {k!r} does not exist in the English source")
+        # Identifiers must survive byte-identical. This is the check that would have caught
+        # `music_bed` → BGM before the stage build did: the credits page indexes the price table by
+        # `key`, and a translated key is a nil index and a dead page.
+        def ident(path_: str) -> bool:
+            return re.split(r"[.\[\]]+", path_)[-1] in IDENTIFIER_KEYS
+
+        for k, text in en_units.items():
+            if ident(k) and k in loc_units and loc_units[k] != text:
+                problems.append(f"{name}: identifier {k!r} was translated ({text!r} → {loc_units[k]!r})")
     return problems
 
 

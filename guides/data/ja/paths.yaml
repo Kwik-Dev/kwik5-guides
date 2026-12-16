@@ -1,6 +1,7 @@
-# Japanese copy. Machine translation (qwen3.8:27b-mlx) — human review pending.
+# Japanese copy. Machine translation (gemma4:26b-mlx) — human review pending.
 # Structure mirrors data/en/paths.yaml; comments there are the source of truth.
 
+---
 lede: KwikではGPUは不要であり、生成されたアートも必要ありません。クラウドアカウントなしで、Photoshopだけでブックを制作することも可能です。
 paths:
 - title: Photoshopで描く

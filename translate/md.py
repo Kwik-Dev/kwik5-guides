@@ -156,11 +156,23 @@ def protect(text: str, store: list[str], scheme=SCHEMES[0], plain_code: bool = F
     # `{{% relref %}}`. `restore()` now also refuses a result that still contains a sentinel.
     text = RE_IMAGE.sub(keep, text)
     text = RE_LINK.sub(label, text)
+    # Inline code before HTML, because `<book>` inside a backticked path is not a tag:
+    # ``App/<book>/components/<page>/layers/<layer>.lua`` is one code span, and protecting the
+    # angle-bracketed fragments first puts sentinels inside it.
     text = text if plain_code else RE_INLINE_CODE.sub(keep, text)
+    # HTML before shortcodes: `<img src="{{< ref-img "img/x.png" >}}">` is a tag *containing* a
+    # shortcode, and protecting the inner one first makes the tag's stored text hold a sentinel —
+    # which restores to a sentinel where the URL belongs.
+    text = RE_HTML.sub(keep, text)
     text = RE_SHORTCODE.sub(keep, text)
     text = RE_AUTOLINK.sub(keep, text)
-    text = RE_HTML.sub(keep, text)
     text = RE_URL.sub(keep, text)
+    # A stored construct that still holds a sentinel means the order above is wrong, and a page
+    # would ship a sentinel where a URL belongs. That is a bug in this file, not in the model, so it
+    # fails loudly instead of depending on what Ollama returned.
+    for i, item in enumerate(store):
+        if RE_SENT.search(item):
+            raise RuntimeError(f"nested sentinel in protected item {i}: {item[:70]!r}")
     return text
 
 
@@ -401,26 +413,6 @@ class Translator:
                 last = (out, store)
                 break
             last = problem
-        if isinstance(last, str) and last.startswith("emphasis lost"):
-            # Last resort for a lost bold span: send the `**` markers themselves as sentinels, so the
-            # model has no way to drop them and the sentence still gets translated. Only emphasis is
-            # retried this way — a dropped inline code span or link target is a fact, not a style.
-            store = []
-            L, R = SCHEMES[0]
-            bolded = text
-            for span in re.findall(r"\*\*(.+?)\*\*", text):
-                store.append("**")
-                open_idx = len(store) - 1
-                store.append("**")
-                close_idx = len(store) - 1
-                bolded = bolded.replace(f"**{span}**",
-                                        f"{L}{open_idx}{R}{span}{L}{close_idx}{R}", 1)
-            src = protect(bolded, store)
-            out = self.call(src)
-            problem = sentinel_guard(src, out)
-            if problem:
-                raise RuntimeError(f"{last} / {problem} for {text[:60]!r}")
-            last = (out, store)
         if isinstance(last, str):
             # Last resort, and it is a policy rather than a fallback: a unit whose facts cannot be
             # preserved is **left in English and reported**, because a page with three English

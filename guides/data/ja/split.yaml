@@ -1,0 +1,36 @@
+# Japanese copy. Machine translation (gemma4:26b-mlx) — human review pending.
+# Structure mirrors data/en/split.yaml; comments there are the source of truth.
+
+---
+lede: 2つの列、1行の構成です。左側の列にあるものはすべて、MITやApacheライセンスの無料で使用できるソフトウェアであり、ライセンスキーも不要でオフラインでも動作します。右側の列は、購入する必要のないGPUであり、Kwikで唯一費用が発生するものです。ほとんどの行は、より高性能なマシンで行う作業と同じです。レンダリング速度が遅くなったとしても、それはレンダリングであることに変わりはありません
+  (D14)。唯一の完全なクラウド専用の行は、封印されたブックのタイムスタンプを記録するアンカーであり、最終行にその旨が記載されています。
+rows:
+- what: ページアート
+  local: Photoshopで描画するか、ご自身のGPU上の guaardvark で生成するか、自由にお選びいただけます。
+  cloud: cast_render · 1ページあたり2クレジット
+- what: アップスケール
+  local: kwik5-CLIにおけるアップスケール工程
+  cloud: アップスケール · 画像1枚につき1クレジット
+- what: ナレーション
+  local: guaardvarkによるローカルのテキスト読み上げ
+  cloud: tts_speak · 1分間につき1クレジット
+- what: 音楽
+  local: ローカルのミュージックモデルは、クラウド版と同じジョブエンベロープを使用します。
+  cloud: music_bed · 1分ごとに1クレジット消費
+- what: ビデオクリップ
+  local: ローカルのビデオモデル — 生成速度は低下しますが、出力の形状は変わりません
+  cloud: video_clip · 出力1秒につき5クレジット
+- what: Cast LoRAトレーニング
+  local: GPUの性能を、あなたのスケジュールに合わせて。
+  cloud: cast_train · 40 クレジット（1回のトレーニングで、何度でも再利用可能）
+- what: ビルド — ブリード、レイヤー化された page.psd、Lua、アセットゲート
+  local: Kwik Exporter と kwik5-CLI
+  cloud: 売買は行われません。クラウドがお客様のブックをビルド、署名、または出荷することはありません。
+- what: ブックの実行
+  local: Solar2D — iOS, tvOS, Android, デスクトップ, オフライン対応
+  cloud: 販売は行いません。アカウント作成、ライセンスキーの取得、外部への通信も一切不要です。
+- what: ブックの封印
+  local: kwikを使用してオフラインでのビルドと検証が可能です。ファイルはバンドル内に含まれます。
+  cloud: クラウドによってステージ上で発行される、タイムスタンプ付きのアンカー
+footnote: クレジットを消費するジョブについては、実行前に価格が表示されます。クラウドがローカルの代替として、いつの間にか動作しているということはありません。ツールごとの料金は「Pricing」の表に記載されています。また、その境界線については、3つ目のガイド「The
+  cloud」で詳しく解説しています。

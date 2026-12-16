@@ -31,6 +31,17 @@ defaultContentLanguageInSubdir = false
   [languages.en.params]
     switchLabel = '日本語'
 
+# Japanese, beside English at /ja/ (decisions.md D24). The English URLs stay exactly where they are:
+# defaultContentLanguageInSubdir is false and must stay false — flipping it moves /, /about/,
+# /credits/ and /guides/, including the credits page a Worker 402 points at.
+[languages.ja]
+  label = '日本語'
+  locale = 'ja-JP'
+  weight = 2
+
+  [languages.ja.params]
+    switchLabel = 'English'
+
 [build]
   writeStats = false
 
@@ -58,14 +69,21 @@ defaultContentLanguageInSubdir = false
   preview = true
 
 [module]
-  # One language (English), one content tree — the Japanese tree was removed because a
-  # half-translated manual lags every edit. The mount below is still explicit so the
-  # manual from the planning repo can be restricted to the tree it belongs to.
+  # One content tree per language, mounted per language (decisions.md D24). The Japanese tree is
+  # allowed to be partial: `lang-data.html` merges data/<lang>/ over data/en/, and `lang-url.html`
+  # resolves a link against each language's content graph, so a half-translated site is still a
+  # site rather than a wall of 404s with a confident tone.
   [[module.mounts]]
     source = 'content/en'
     target = 'content'
     [module.mounts.sites.matrix]
       languages = ['en']
+
+  [[module.mounts]]
+    source = 'content/ja'
+    target = 'content'
+    [module.mounts.sites.matrix]
+      languages = ['ja']
 
   # The manual. Since the OSS split (issue #14 Phase 6.2) `docs/guides/` and this site
   # live in the **same** repository (`Kwik-Dev/kwik5-guides`), so this is an ordinary

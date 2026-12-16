@@ -1,0 +1,36 @@
+# Japanese copy. Machine translation (gemma4:26b-mlx) — human review pending.
+# Structure mirrors data/en/oss.yaml; comments there are the source of truth.
+
+---
+lede: ご自身のローカル環境で実行するすべてのツールはオープンソース（MITまたはApache-2.0ライセンス）です。ライセンスキーの入力や、外部への通信（D2）も一切必要ありません。販売されているのは、お客様が所有していないGPUの計算時間のみです。以下の2つの項目は、私たちによって作成されたものではありません。フォーク版である
+  guaardvark と、すべての基盤となるエンジンである Solar2D ですが、両者ともその旨を明記しています。
+components:
+- name: Kwik Exporter
+  artifact: ".ccx"
+  role: Kwik Exporter — レイヤーグループをページに変換し、塗り足しやオーバースキャンの設定、ページツリーの書き出しを行うPhotoshop用UXPプラグインです。
+- name: kwik-CLI
+  artifact: Kwik
+  role: PhotoshopやPythonを一切使わずに、アップスケール、ブリードクロップ、レイヤー付きのpage.psd、Lua、md5によるアセット検証、そしてogvへのトランスコード（D18）まで、一連のパイプラインを完結させます。
+- name: Kwik Plugin
+  artifact: ランタイム
+  role: ビルド時および実行時に、ブックが動作するためのSolar2Dランタイムプラグインです。
+- name: kwik5-project-template
+  artifact: テンプレート
+  role: 新しいブックの骨組みとなる要素 — Solar2Dの設定、ビルド設定、そしてページツリーのワイヤーフォーマットです。
+- name: guaardvark
+  url: https://github.com/guaardvark/guaardvark
+  fork: https://github.com/Kwik-Dev/guaardvark
+  artifact: ローカルバックエンド
+  role: ローカル生成スタック（独自のGPUサーバー + ComfyUI）。アート、ナレーション、音楽を、ご自身のマシン上で、無料かつオフラインで作成できます。
+  credit: guaardvark/guaardvark のフォーク版 — MIT, © 2025–2026 Albenze, Inc. オリジナルプロジェクト、その作者、およびドキュメントには、すべてのアップストリームに関するクレジットが保持されています。私たちの変更はフォーク独自のブランチに存在し、それらは私たちの責任となります。アップストリームのライセンス変更や、その代表として発言する権利は私たちにはありません。
+- name: kwik5-sample-books
+  artifact: ブック
+  role: biscuit-comes-home（上記のプルーフストリップの元となったブック）を含む、サンプルブック。
+- name: Solar2D
+  url: https://solar2d.com/
+  artifact: エンジン
+  role: このブックを動かすエンジンは、iOS、tvOS、Android、macOS、Windows、Linux、そしてHTML5に対応した単一のコードベースで構成されており、シミュレーターを使用して繰り返し開発を行うことができます。
+  credit: また、これも弊社製品ではありません。Corona Labsによるサポート終了（主要開発者：Vlad Shcherban）後、コミュニティによってメンテナンスされているCorona
+    SDKの公式オープンソースフォークであり、MITライセンスで提供されています。Kwikはそれらを利用するためのプラグインおよびパイプラインであり、独自のプライベートなランタイムではありません。
+footnote: すべてをセルフホストすれば、費用は一切かかりません。有料となるのは、クラウドツールを利用するためのキュー、モデル、およびGPUのリソースです。これらはラップトップでは代替できない唯一の要素です。なお、以下の2つのクレジットは弊社のものではなく、それぞれの名称で記載しています。すべての基盤となるエンジンであるSolar2Dと、本フォークが依存しているAlbenze,
+  Inc.のMITプロジェクトである-guaardvarkです。

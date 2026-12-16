@@ -1,0 +1,1773 @@
+{
+ "ja:faq:.items[0].a": {
+  "at": "2026-12-16T12:23:27",
+  "dst": "エクスポート機能、エディタ、およびランタイムは無料のオープンソースであり、ライセンスによる制限はありません（D2）。クラウドGPUレンダリングを利用する場合のみ、クレジットによる支払いが必要となります。",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.9,
+  "src": "3ae06fc0558a81e0"
+ },
+ "ja:faq:.items[0].q": {
+  "at": "2026-12-16T12:23:26",
+  "dst": "Kwikに費用はかかりますか？",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.3,
+  "src": "5114e8f92eb45c61"
+ },
+ "ja:faq:.items[1].a": {
+  "at": "2026-12-16T12:23:28",
+  "dst": "ローカルでの生成は最優先事項として設計されており、ご自身のマシン上（D14）で動作します。クラウドは、ローカルでの動作が困難な環境のために用意されています。なお、クラウドへのフォールバックが発生する場合は、必ず通知されます。",
+  "model": "gemma4:26b-mlx",
+  "sec": 1.1,
+  "src": "29c99c658b34d532"
+ },
+ "ja:faq:.items[1].q": {
+  "at": "2026-12-16T12:23:27",
+  "dst": "GPUは必要ですか？",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.2,
+  "src": "fad16a8eaf343c8c"
+ },
+ "ja:faq:.items[2].a": {
+  "at": "2026-12-16T12:23:29",
+  "dst": "1クレジットは0.10ドルです。ページ画像は2クレジット、ナレーションと音楽は開始1分ごとに1クレジット、ビデオクリップは出力1秒につき5クレジット消費します。10ページのブックでは、約290クレジットが必要になります。",
+  "model": "gemma4:26b-mlx",
+  "sec": 1.2,
+  "src": "f698edd5c61f68eb"
+ },
+ "ja:faq:.items[2].q": {
+  "at": "2026-12-16T12:23:28",
+  "dst": "クレジットの料金はいくらですか？",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.2,
+  "src": "21f1e0a4cb6edff0"
+ },
+ "ja:faq:.items[3].a": {
+  "at": "2026-12-16T12:23:31",
+  "dst": "お客様ごとに1回限り、30クレジットを提供します（キーごと、または月ごとではありません）。これは、15ページの画像、またはレンダリング・ナレーション・音楽付きの1ページ分（D16）に相当します。",
+  "model": "gemma4:26b-mlx",
+  "sec": 1.0,
+  "src": "b1de8e3a39a7af0d"
+ },
+ "ja:faq:.items[3].q": {
+  "at": "2026-12-16T12:23:30",
+  "dst": "無料プランはありますか？",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.2,
+  "src": "33e80279558b349b"
+ },
+ "ja:faq:.items[4].a": {
+  "at": "2026-12-16T12:23:32",
+  "dst": "Kwik ExporterはUXPプラグインであるため、最新バージョンのPhotoshopが必要です。TODO — リリース前に、対応する最小バージョンとmacOS/Windowsの区分を記載すること。",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.8,
+  "src": "4b36ca0161e1b8d0"
+ },
+ "ja:faq:.items[4].q": {
+  "at": "2026-12-16T12:23:31",
+  "dst": "対応しているPhotoshopおよびOSのバージョンは？",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.3,
+  "src": "c12354dfe6272135"
+ },
+ "ja:faq:.items[5].a": {
+  "at": "2026-12-16T12:23:33",
+  "dst": "はい。ブックはSolar2Dシミュレーター上で動作し、クラウドを使用せずにiOS、Android、デスクトップ向けにビルドできます。ライセンスキーが必要なのはクラウドツールのみです。",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.8,
+  "src": "87c30c5499886514"
+ },
+ "ja:faq:.items[5].q": {
+  "at": "2026-12-16T12:23:32",
+  "dst": "オフラインで実行できますか？",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.2,
+  "src": "059e9584d21894e7"
+ },
+ "ja:faq:.items[6].a": {
+  "at": "2026-12-16T12:23:33",
+  "dst": "ソフトウェアが遵循する意思決定ログに基づき、このガイドでも詳しく解説しています。",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.4,
+  "src": "98431f7d340f3b1f"
+ },
+ "ja:faq:.items[6].q": {
+  "at": "2026-12-16T12:23:33",
+  "dst": "ドキュメントの場所はどこですか？",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.2,
+  "src": "79ce0cbc1faafc24"
+ },
+ "ja:faq:.items[7].a": {
+  "at": "2026-12-16T12:23:34",
+  "dst": "アーカイブ化されていますが、ガイドには現在も有効な内容が反映されています。アーカイブへのリンクは、書き換えられるのではなく、そのまま維持されています。",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.7,
+  "src": "b2e7ab44c9d9eac3"
+ },
+ "ja:faq:.items[7].q": {
+  "at": "2026-12-16T12:23:34",
+  "dst": "旧サイトはどうなったのでしょうか？",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.2,
+  "src": "fee748b2f89393b5"
+ },
+ "ja:features:.features[0].body": {
+  "at": "2026-11-23T11:02:58",
+  "dst": "あらゆるデバイスで、アートワークは常に鮮明に。ソースとなるPSDは1つで、追加の素材セットは不要です。",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 1.3,
+  "src": "f0ccbb74a16eaa96"
+ },
+ "ja:features:.features[0].title": {
+  "at": "2026-11-23T11:02:57",
+  "dst": "Retina対応の書き出し",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.3,
+  "src": "1f4769227b0251ca"
+ },
+ "ja:features:.features[1].body": {
+  "at": "2026-11-23T11:02:59",
+  "dst": "アートと同じページツリーで駆動される、ページごとのナレーションと単語ハイライト。",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.9,
+  "src": "46071378281b96a8"
+ },
+ "ja:features:.features[1].title": {
+  "at": "2026-11-23T11:02:58",
+  "dst": "音声とテキストの同期",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.2,
+  "src": "fa6a6d3ee768902c"
+ },
+ "ja:features:.features[2].body": {
+  "at": "2026-11-23T11:03:00",
+  "dst": "Solar2Dプラグインを、追加のコードベースなしで、そのまま接続。",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.9,
+  "src": "0c0de0a9e64eab77"
+ },
+ "ja:features:.features[2].title": {
+  "at": "2026-11-23T11:02:59",
+  "dst": "アプリ内購入",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.2,
+  "src": "d2af1dd0a653d9f6"
+ },
+ "ja:features:.features[3].body": {
+  "at": "2026-11-23T11:03:01",
+  "dst": "デザイナーがクリックする必要のない部分には、スクリプトによるページ生成とエディタサーバーを提供します。",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 1.0,
+  "src": "16cf0979638106cb"
+ },
+ "ja:features:.features[3].title": {
+  "at": "2026-11-23T11:03:01",
+  "dst": "Luaは、必要なときに",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.3,
+  "src": "d11b15750edccd00"
+ },
+ "ja:features:.features[4].body": {
+  "at": "2026-11-23T11:03:03",
+  "dst": "Kwik Exporter 用の Photoshop 内 UXP、およびブックのランタイム動作には Lua を使用しています。",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 1.2,
+  "src": "7fe4ee65fb41570a"
+ },
+ "ja:features:.features[4].title": {
+  "at": "2026-11-23T11:03:02",
+  "dst": "2つのエディタ画面",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.3,
+  "src": "e0c1da388cd50988"
+ },
+ "ja:features:.features[5].body": {
+  "at": "2026-11-23T11:03:05",
+  "dst": "エクスポート機能、エディター、ランタイムはすべてオープンソースです。ライセンスの制限も、サーバーへの通信（フォーンホーム）もありません。",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 1.3,
+  "src": "f4af791a59be5526"
+ },
+ "ja:features:.features[5].title": {
+  "at": "2026-11-23T11:03:03",
+  "dst": "無料・オープンソース",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.2,
+  "src": "85c76ffd0bde0ed0"
+ },
+ "ja:features:.steps[0].body": {
+  "at": "2026-11-23T11:02:50",
+  "dst": "ページはPSDファイルで、レイヤーごとにグループ化されています。新しいツールの学習や、複雑なエクスポート手順は不要です。",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 1.5,
+  "src": "fd9eb39293dadba5"
+ },
+ "ja:features:.steps[0].title": {
+  "at": "2026-11-23T11:02:49",
+  "dst": "Photoshopで描く",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 1.1,
+  "src": "d9d5d76afb915394"
+ },
+ "ja:features:.steps[1].body": {
+  "at": "2026-11-23T11:02:52",
+  "dst": "UXPプラグインは、レイヤーグループをページに変換し、 bleed（余白）とオーバーキャンを設定して、ページツリーを書き出します。",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 1.3,
+  "src": "7a6341caf4c2125f"
+ },
+ "ja:features:.steps[1].title": {
+  "at": "2026-11-23T11:02:51",
+  "dst": "Kwik Exporterから公開",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.3,
+  "src": "8a56fedbf13acd7b"
+ },
+ "ja:features:.steps[2].body": {
+  "at": "2026-11-23T11:02:53",
+  "dst": "シミュレーターで実行するか、iOS、Android、デスクトップ向けにビルドできます。同じアートで4つの画面。",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 1.0,
+  "src": "d4df98b0108aca19"
+ },
+ "ja:features:.steps[2].points[0]": {
+  "at": "2026-11-23T11:02:55",
+  "dst": "ランタイムプラグインには、Kwikのエディターが同梱されています。ブックおよびページへのナビゲーション、および表示中のページを手動で編集する機能が含まれます。",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 1.5,
+  "src": "53fa4f10271ce1a7"
+ },
+ "ja:features:.steps[2].points[1]": {
+  "at": "2026-11-23T11:02:56",
+  "dst": "kwik-CLIを通じて動作するため、AIエージェントがアニメーション、トランジション、インタラクション、ページロジックなど、通常クリックで実行する操作をコマンドで実行できます。",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 1.6,
+  "src": "d540111df3160b64"
+ },
+ "ja:features:.steps[2].title": {
+  "at": "2026-11-23T11:02:52",
+  "dst": "Solar2Dで構築",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.2,
+  "src": "a197c4cb49373985"
+ },
+ "ja:i18n:credits.already_bought": {
+  "at": "2026-11-23T11:04:12",
+  "dst": "すでにクレジットを購入済みですか？",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.5,
+  "src": "6078fd20103db012"
+ },
+ "ja:i18n:credits.api_note_html": {
+  "at": "2026-11-23T11:04:21",
+  "dst": "残高と取引履歴は、API に対してキーを提示して読み取ります。同じ数値をブラウザで表示する機能はまだ実装されていません。Worker が CORS ヘッダーを送信しないため、このドメイン上のページから呼び出すことができないためです。詳細は<a href=\"{{ .issues }}\" rel=\"noopener\">イシュートラッカー</a>を参照してください。",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 3.3,
+  "src": "204f7a561fc535cf"
+ },
+ "ja:i18n:credits.beta.col.credits": {
+  "at": "2026-12-16T12:12:19",
+  "dst": "クレジット",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.1,
+  "src": "be379a30f1aa05d1"
+ },
+ "ja:i18n:credits.beta.col.of_cap": {
+  "at": "2026-12-16T12:12:19",
+  "dst": "{{ .cap }}の",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.2,
+  "src": "fd02ca2f92144667"
+ },
+ "ja:i18n:credits.beta.col.what": {
+  "at": "2026-12-16T12:12:19",
+  "dst": "何でしょうか？",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.1,
+  "src": "749ab2c0d06c42ae"
+ },
+ "ja:i18n:credits.beta.foot_html": {
+  "at": "2026-12-16T12:12:22",
+  "dst": "つまり、<strong>15秒のクリップ1つ、またはブックの1チャプターのどちらか一方のみとなります。</strong>単一のジョブにおける最大値は<strong>{{ .max }} クレジット</strong>です。これを超える場合は、クレジットが消費される前にリクエストが拒否されます。",
+  "model": "gemma4:26b-mlx",
+  "sec": 1.2,
+  "src": "1dafabfe9c391383"
+ },
+ "ja:i18n:credits.beta.lede_html": {
+  "at": "2026-12-16T12:12:19",
+  "dst": "このビルドでは無料ティアが無効化されているため、最初は<strong>ゼロ</strong>の状態から始まります。販売されているのは10ドルのStarterパックのみです。<strong>1回の購入につき100クレジット</strong>が付与されますが、2度目のチャージはできません。上限値を超えると、APIはクレジットを付与できないため、支払いを受け付けずに拒否します。",
+  "model": "gemma4:26b-mlx",
+  "sec": 1.3,
+  "src": "926d0b6aaf5af6b0"
+ },
+ "ja:i18n:credits.beta.refusal.cap_html": {
+  "at": "2026-12-16T12:12:23",
+  "dst": "<code>409 beta_cap_reached</code> — このアカウントはすでに {{ .cap }} クレジットに達しています。2度目の購入分を付与することはできません。お支払いに関する問題については、<a href=\"mailto:support@kwiksher.com\">support@kwiksher.com</a> までメールでお問い合わせください。対応させていただきます。",
+  "model": "gemma4:26b-mlx",
+  "sec": 1.2,
+  "src": "06b34eb413742dda"
+ },
+ "ja:i18n:credits.beta.refusal.credits_html": {
+  "at": "2026-12-16T12:12:25",
+  "dst": "<code>402 insufficient_credits</code> — 残高がジョブの価格を下回っています。これはベータ版の制限によるものではなく、一般的な「クレジット不足」のエラーです。",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.8,
+  "src": "cd956fd33d7c0b97"
+ },
+ "ja:i18n:credits.beta.refusal.large_html": {
+  "at": "2026-12-16T12:12:24",
+  "dst": "<code>400 job_too_large</code> — 1回のジョブで {{ .max }} クレジットを超えるコストがかかる場合に発生します（例：60秒のクリップは300クレジット）。この場合、処理は保留されず、課金も行われません。より短い、または小さなジョブを指定してください。",
+  "model": "gemma4:26b-mlx",
+  "sec": 1.3,
+  "src": "20de9edd5fdcaabb"
+ },
+ "ja:i18n:credits.beta.refusals_title": {
+  "at": "2026-12-16T12:12:22",
+  "dst": "表示される可能性のある拒否事項",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.2,
+  "src": "d5f2621e54e8bb93"
+ },
+ "ja:i18n:credits.beta.row.clip_default": {
+  "at": "2026-12-16T12:12:20",
+  "dst": "クリップ：6秒（デフォルト）",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.2,
+  "src": "244de5428c6c25bc"
+ },
+ "ja:i18n:credits.beta.row.clip_max": {
+  "at": "2026-12-16T12:12:20",
+  "dst": "15秒間のクリップ（製品の最大出力時間）",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.3,
+  "src": "673dc333423a7efe"
+ },
+ "ja:i18n:credits.beta.row.image": {
+  "at": "2026-12-16T12:12:19",
+  "dst": "1ページの画像",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.1,
+  "src": "61f9f8a3f2fc9302"
+ },
+ "ja:i18n:credits.beta.row.lora": {
+  "at": "2026-12-16T12:12:20",
+  "dst": "Cast LoRAを使用し、単一の被写体をすべてのページで再利用します",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.4,
+  "src": "ce9e170cc50319a8"
+ },
+ "ja:i18n:credits.beta.row.music": {
+  "at": "2026-12-16T12:12:20",
+  "dst": "1分間のバックグラウンドミュージック",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.2,
+  "src": "e564fa5d5935aa57"
+ },
+ "ja:i18n:credits.beta.row.narration": {
+  "at": "2026-12-16T12:12:19",
+  "dst": "1分間のナレーション",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.1,
+  "src": "51e711ecd236ae04"
+ },
+ "ja:i18n:credits.beta.title": {
+  "at": "2026-12-16T12:12:17",
+  "dst": "このベータ版では、クレジットの上限は100に設定されています。",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.3,
+  "src": "2678d861ec0385de"
+ },
+ "ja:i18n:credits.buy": {
+  "at": "2026-11-23T11:04:08",
+  "dst": "{{ .name }}を購入する",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.4,
+  "src": "5ffb8c3561c34105"
+ },
+ "ja:i18n:credits.not_on_sale": {
+  "at": "2026-11-23T11:04:09",
+  "dst": "現在、販売は開始していません。",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.7,
+  "src": "b2d293b81bb46c92"
+ },
+ "ja:i18n:credits.packs_note": {
+  "at": "2026-11-23T11:04:11",
+  "dst": "上記のパックは、各パックにPolarのチェックアウトリンクが設定されるまでのプレースホルダーです。価格はD13から取得されます（1クレジット = 0.10ドル）。チェックアウトリンクが設定されるまでは、ここでは一切の課金は発生しません。",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 2.4,
+  "src": "35591e6e7e795728"
+ },
+ "ja:i18n:credits.pick_pack": {
+  "at": "2026-11-23T11:04:08",
+  "dst": "パックを選択",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.2,
+  "src": "0998ffd026ea5cf1"
+ },
+ "ja:i18n:credits.sandbox_strip_html": {
+  "at": "2026-11-23T11:04:08",
+  "dst": "<strong>サンドボックス。</strong>これらはPolarのサンドボックスサーバー上のテスト用製品です。テスト用カード番号は<code>4242 4242 4242 4242</code>、有効期限は任意の未来の日付で構いません。決済は発生せず、ここで購入したクレジットは本番環境では存在しません。",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 3.1,
+  "src": "5112684a8333510d"
+ },
+ "ja:i18n:credits.step1_body_html": {
+  "at": "2026-11-23T11:04:15",
+  "dst": "ライセンスキー<em>が</em>そのままアカウントです。パスワードは不要です。Polarが管理していますので、<a href=\"{{ .portal }}\" rel=\"noopener\">{{ .mode }}カスタマーポータルを開く</a>と、メールでサインインリンクをお送りします。",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 2.4,
+  "src": "19866919f940b5e7"
+ },
+ "ja:i18n:credits.step1_title": {
+  "at": "2026-11-23T11:04:12",
+  "dst": "キーをお探しください",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.3,
+  "src": "9ec8ec8ff96492ca"
+ },
+ "ja:i18n:credits.step2_body_html": {
+  "at": "2026-11-23T11:04:17",
+  "dst": "プロンプトが表示された際にキーを貼り付け、またはパイプで入力します: <code>kwik cloud login --key-stdin</code>。その後、<code>kwik cloud credits</code> で残高を確認でき、<code>kwik cloud status</code> で接続先エンドポイントを確認できます。",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 2.6,
+  "src": "9c81075867d37e09"
+ },
+ "ja:i18n:credits.step2_title": {
+  "at": "2026-11-23T11:04:15",
+  "dst": "ターミナルからサインイン",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.3,
+  "src": "bfa79915792324e2"
+ },
+ "ja:i18n:doc.pager.next": {
+  "at": "2026-11-23T11:04:03",
+  "dst": "次へ",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.2,
+  "src": "1ff57a29d7c9d11b"
+ },
+ "ja:i18n:doc.pager.prev": {
+  "at": "2026-11-23T11:04:02",
+  "dst": "前へ",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.2,
+  "src": "a57b08a480b822a0"
+ },
+ "ja:i18n:doc.toc": {
+  "at": "2026-11-23T11:04:02",
+  "dst": "このページについて",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.2,
+  "src": "b5658fc8edda24f9"
+ },
+ "ja:i18n:doc.updated": {
+  "at": "2026-11-23T11:04:02",
+  "dst": "{{ .date }}に更新",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.4,
+  "src": "986e51b02920198d"
+ },
+ "ja:i18n:footer.blurb": {
+  "at": "2026-11-23T11:03:57",
+  "dst": "Photoshop用の無料UXPプラグイン「Kwik Exporter」と、インタラクティブな絵本やゲーム向けのSolar2Dエディター。",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 1.2,
+  "src": "d0ac820b46b348d6"
+ },
+ "ja:i18n:footer.elsewhere": {
+  "at": "2026-11-23T11:03:58",
+  "dst": "他の場所",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.2,
+  "src": "e3373f2cf1719946"
+ },
+ "ja:i18n:footer.link.about": {
+  "at": "2026-11-23T11:04:00",
+  "dst": "概要",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.2,
+  "src": "4efca0d10c5feb8e"
+ },
+ "ja:i18n:footer.link.archive": {
+  "at": "2026-11-23T11:04:00",
+  "dst": "旧サイト（アーカイブ）",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.3,
+  "src": "fccc3e1a452c5db2"
+ },
+ "ja:i18n:footer.link.credits": {
+  "at": "2026-11-23T11:03:59",
+  "dst": "クレジットを購入する",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.3,
+  "src": "fd70f8c19e460a12"
+ },
+ "ja:i18n:footer.link.docs": {
+  "at": "2026-11-23T11:03:59",
+  "dst": "ドキュメントのソース",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.3,
+  "src": "fb38c9b8b961ec4c"
+ },
+ "ja:i18n:footer.link.faq": {
+  "at": "2026-11-23T11:03:59",
+  "dst": "よくあるご質問",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.3,
+  "src": "dbc468a14b601d5d"
+ },
+ "ja:i18n:footer.link.github": {
+  "at": "2026-11-23T11:03:59",
+  "dst": "GitHub",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.2,
+  "src": "f911e414cf6bdfc5"
+ },
+ "ja:i18n:footer.link.guides": {
+  "at": "2026-11-23T11:03:58",
+  "dst": "ガイド",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.2,
+  "src": "572cd72feb9a84e0"
+ },
+ "ja:i18n:footer.link.pricing": {
+  "at": "2026-11-23T11:03:58",
+  "dst": "料金プラン",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.2,
+  "src": "dfe95783edfef791"
+ },
+ "ja:i18n:footer.link.privacy": {
+  "at": "2026-11-23T11:04:00",
+  "dst": "プライバシー",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.2,
+  "src": "54a57c3147c49f33"
+ },
+ "ja:i18n:footer.link.reference": {
+  "at": "2026-11-23T11:03:58",
+  "dst": "リファレンスマニュアル",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.3,
+  "src": "89aff68b5b28d8b0"
+ },
+ "ja:i18n:footer.link.terms": {
+  "at": "2026-12-16T12:12:17",
+  "dst": "利用規約",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.1,
+  "src": "ede5489964834a51"
+ },
+ "ja:i18n:footer.prices_note": {
+  "at": "2026-11-23T11:04:01",
+  "dst": "価格とクレジットコストは意思決定ログから取得され、各ガイドはそれを根拠とする意思決定を明記しています。",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 1.1,
+  "src": "a9a4ad3fbd500f33"
+ },
+ "ja:i18n:footer.product": {
+  "at": "2026-11-23T11:03:57",
+  "dst": "製品",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.2,
+  "src": "fb9ef894175c3274"
+ },
+ "ja:i18n:guides.all": {
+  "at": "2026-11-23T11:04:02",
+  "dst": "すべてのガイド",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.2,
+  "src": "0b5543efa44ab7b2"
+ },
+ "ja:i18n:guides.title": {
+  "at": "2026-11-23T11:04:01",
+  "dst": "ガイド",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.2,
+  "src": "572cd72feb9a84e0"
+ },
+ "ja:i18n:hero.cta_credits": {
+  "at": "2026-11-23T11:03:33",
+  "dst": "クレジットを購入する",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.3,
+  "src": "fd70f8c19e460a12"
+ },
+ "ja:i18n:hero.cta_guides": {
+  "at": "2026-11-23T11:03:33",
+  "dst": "ガイドを読む",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.3,
+  "src": "bcecd61864093ff0"
+ },
+ "ja:i18n:hero.cta_pricing": {
+  "at": "2026-11-23T11:03:33",
+  "dst": "料金について",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.2,
+  "src": "00499529d7492b11"
+ },
+ "ja:i18n:hero.eyebrow": {
+  "at": "2026-11-23T11:03:28",
+  "dst": "レイヤー付きPSD → Solar2D",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.4,
+  "src": "7d09a643b7dc81ce"
+ },
+ "ja:i18n:hero.fact.art": {
+  "at": "2026-11-23T11:03:34",
+  "dst": "Photoshopで描いた、あなただけのイラスト",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.6,
+  "src": "ac58183aee59d7a0"
+ },
+ "ja:i18n:hero.fact.cloud": {
+  "at": "2026-11-23T11:03:35",
+  "dst": "クラウドGPUは任意：無料クレジット30件",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.6,
+  "src": "bc261f22942f91d4"
+ },
+ "ja:i18n:hero.fact.licence": {
+  "at": "2026-11-23T11:03:33",
+  "dst": "ライセンスゲートなし",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.3,
+  "src": "a3101e976a5642d1"
+ },
+ "ja:i18n:hero.fact.local": {
+  "at": "2026-11-23T11:03:35",
+  "dst": "ローカルでの生成は無料かつオープンソースです",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.4,
+  "src": "1f94f240bc94f29f"
+ },
+ "ja:i18n:hero.sub": {
+  "at": "2026-11-23T11:03:32",
+  "dst": "Kwik Exporter（Photoshop用の無料UXPプラグイン）と、インタラクティブな絵本やゲーム向けのSolar2Dエディター。レイヤーがページになり、そのページがSolar2D上で動作します。iOS、Android、デスクトップ対応。アートを手描きで制作しても、生成しても、モデルの草案を修正しても、いずれもレイヤー付きのPSDとして出力され、すべてのレイヤーは自由に編集可能です。クラウドGPUは任意のオプションであり、必須ではありません。",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 3.9,
+  "src": "e584d5f81e998e6d"
+ },
+ "ja:i18n:hero.title": {
+  "at": "2026-11-23T11:03:29",
+  "dst": "PSDファイルがプロジェクトです。描き、生成し、洗練させてください。",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.8,
+  "src": "e7149e24af4386c4"
+ },
+ "ja:i18n:lang.current": {
+  "at": "2026-11-23T11:04:04",
+  "dst": "英語",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.3,
+  "src": "ba118bf7fc9c1aed"
+ },
+ "ja:i18n:lang.switch": {
+  "at": "2026-11-23T11:04:05",
+  "dst": "日本語",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.2,
+  "src": "77710aedc74ecfa3"
+ },
+ "ja:i18n:nav.about": {
+  "at": "2026-11-23T11:03:25",
+  "dst": "概要",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.2,
+  "src": "4efca0d10c5feb8e"
+ },
+ "ja:i18n:nav.art": {
+  "at": "2026-11-23T11:03:24",
+  "dst": "あなたのアート",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.2,
+  "src": "d9899f52d0e2de25"
+ },
+ "ja:i18n:nav.credits": {
+  "at": "2026-11-23T11:03:25",
+  "dst": "クレジット",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.2,
+  "src": "2a6b24ad28722034"
+ },
+ "ja:i18n:nav.faq": {
+  "at": "2026-11-23T11:03:24",
+  "dst": "よくあるご質問",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.3,
+  "src": "dbc468a14b601d5d"
+ },
+ "ja:i18n:nav.features": {
+  "at": "2026-11-23T11:03:24",
+  "dst": "機能",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.2,
+  "src": "5697d03daef4de9c"
+ },
+ "ja:i18n:nav.github": {
+  "at": "2026-11-23T11:03:25",
+  "dst": "GitHub",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.2,
+  "src": "f911e414cf6bdfc5"
+ },
+ "ja:i18n:nav.guides": {
+  "at": "2026-11-23T11:03:25",
+  "dst": "ガイド",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.2,
+  "src": "572cd72feb9a84e0"
+ },
+ "ja:i18n:nav.how": {
+  "at": "2026-11-23T11:03:23",
+  "dst": "仕組みについて",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.3,
+  "src": "9c870aa6e5e93270"
+ },
+ "ja:i18n:nav.oss": {
+  "at": "2026-11-23T11:03:24",
+  "dst": "オープンソース",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.2,
+  "src": "67a0d2e0dab41fca"
+ },
+ "ja:i18n:nav.pricing": {
+  "at": "2026-11-23T11:03:24",
+  "dst": "料金プラン",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.2,
+  "src": "dfe95783edfef791"
+ },
+ "ja:i18n:nav.reference": {
+  "at": "2026-11-23T11:03:25",
+  "dst": "リファレンス",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.3,
+  "src": "71bf90935fc231d2"
+ },
+ "ja:i18n:nav.split": {
+  "at": "2026-12-16T12:12:14",
+  "dst": "無料版とクラウド版の違い",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.2,
+  "src": "6316c6810a75c5bc"
+ },
+ "ja:i18n:notfound.back": {
+  "at": "2026-11-23T11:04:04",
+  "dst": "すべてのガイド",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.2,
+  "src": "0b5543efa44ab7b2"
+ },
+ "ja:i18n:notfound.body": {
+  "at": "2026-11-23T11:04:04",
+  "dst": "ガイドは6ページのみ公開されるため、リンクが移動している場合や、計画メモがマニュアルに混入している可能性があります。",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 1.1,
+  "src": "ad89e290e79b4ef0"
+ },
+ "ja:i18n:notfound.title": {
+  "at": "2026-11-23T11:04:03",
+  "dst": "そのページは存在しません",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.2,
+  "src": "f370b9a55f4b1c46"
+ },
+ "ja:i18n:oss.fork_link": {
+  "at": "2026-11-23T11:03:52",
+  "dst": "Kwik-Dev フォーク ↗",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.4,
+  "src": "f1beef39d41aba4e"
+ },
+ "ja:i18n:oss.reference_link": {
+  "at": "2026-12-16T12:12:14",
+  "dst": "マニュアルのオープンソースの章 ↗",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.2,
+  "src": "18780156faa38262"
+ },
+ "ja:i18n:oss.reference_note": {
+  "at": "2026-12-16T12:12:15",
+  "dst": "— リポジトリごとに1ページ：13個のリポジトリ（うち1つはフォーク）について、手動でのビルド方法、実行されるCIの内容、そして全セットをlocalhostに向ける方法を解説します。",
+  "model": "gemma4:26b-mlx",
+  "sec": 1.0,
+  "src": "7a6784d61b17b900"
+ },
+ "ja:i18n:oss.table.component": {
+  "at": "2026-11-23T11:03:51",
+  "dst": "コンポーネント",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.2,
+  "src": "ce54f0e22dbb39de"
+ },
+ "ja:i18n:oss.table.ships_as": {
+  "at": "2026-11-23T11:03:52",
+  "dst": "提供形式",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.2,
+  "src": "1a7aabd6fc520a83"
+ },
+ "ja:i18n:preview.strip_html": {
+  "at": "2026-11-23T11:03:37",
+  "dst": "<strong>構成プレビュー。</strong>ランディングページの文言は下書き、実績紹介とお客様の声はプレースホルダー、PolarのチェックアウトボタンはAstroビルド時に追加されます。ガイドは実装済みです。",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 2.0,
+  "src": "7dd708ce03232590"
+ },
+ "ja:i18n:pricing.beta_label": {
+  "at": "2026-12-16T12:12:16",
+  "dst": "このベータ版",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.1,
+  "src": "0407e2690cd0104c"
+ },
+ "ja:i18n:pricing.beta_note": {
+  "at": "2026-12-16T12:12:17",
+  "dst": "一度座席を確保すると、無料プランや再購入はできません。ステージキャップは月間の制限ではなく、ライフタイム（生涯）の上限として設定されています。",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.6,
+  "src": "2395a2915b0e9df9"
+ },
+ "ja:i18n:pricing.credits_unit": {
+  "at": "2026-11-23T11:03:54",
+  "dst": "クレジット",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.2,
+  "src": "be379a30f1aa05d1"
+ },
+ "ja:i18n:pricing.free_label": {
+  "at": "2026-11-23T11:03:54",
+  "dst": "無料プラン",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.2,
+  "src": "c0423816c1633da0"
+ },
+ "ja:i18n:pricing.lede_html": {
+  "at": "2026-11-23T11:03:54",
+  "dst": "このソフトウェアは無料です。クレジットはクラウドGPUの利用時間を購入するもので、1クレジットあたり<strong>${{ .usd }}</strong>です。10ページの絵本を作成するには、約<strong>{{ .credits }}クレジット</strong>が必要です。",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 1.7,
+  "src": "a09c38ff663624bd"
+ },
+ "ja:i18n:pricing.note_html": {
+  "at": "2026-11-23T11:03:56",
+  "dst": "クレジットは測定された時間ではなく、判断（D13、D16）です。すでにクレジットを購入済みの方は、ライセンスキーでサインインしてください — <code>kwik cloud login</code>。",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 1.6,
+  "src": "02283a54378e0c21"
+ },
+ "ja:i18n:pricing.table.credits": {
+  "at": "2026-11-23T11:03:54",
+  "dst": "クレジット",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.2,
+  "src": "2a6b24ad28722034"
+ },
+ "ja:i18n:pricing.table.tool": {
+  "at": "2026-11-23T11:03:54",
+  "dst": "クラウドツール",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.2,
+  "src": "11d3fac0bc47d0c0"
+ },
+ "ja:i18n:proof.alt.clip": {
+  "at": "2026-11-23T11:03:46",
+  "dst": "フレーム外へ駆け出すビスケットの短いクリップ（ループ再生）",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.9,
+  "src": "b428d60900fa6f55"
+ },
+ "ja:i18n:proof.alt.cover": {
+  "at": "2026-11-23T11:03:44",
+  "dst": "『ビスケットが家に帰る』の表紙：小屋の前で、ビスケットのそばにひざまずくエリー",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 1.3,
+  "src": "c40bba1e585fc778"
+ },
+ "ja:i18n:proof.alt.design": {
+  "at": "2026-11-23T11:03:45",
+  "dst": "デザインブックの画像ページ：エリー、ビスケット、お父さんを1つのキャンバス上で個別のキャラクターとして描画",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 1.2,
+  "src": "c461e38ead7e6f2a"
+ },
+ "ja:i18n:proof.alt.poster": {
+  "at": "2026-11-23T11:03:47",
+  "dst": "クッキーの中央付近、クリップの最初のフレーム",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.7,
+  "src": "90077070d1c4a1af"
+ },
+ "ja:i18n:proof.alt.sprites": {
+  "at": "2026-11-23T11:03:49",
+  "dst": "最初のスプライトバッチのビスケットの6つの描画ポーズ：立ち姿、走り、プレイボウ、座り、寝姿、唸りながらの震え",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 1.6,
+  "src": "8794ab7569a41592"
+ },
+ "ja:i18n:proof.caption.clip_html": {
+  "at": "2026-11-23T11:03:41",
+  "dst": "<b>biscuit-video</b> · biscuit-bounds-out",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.6,
+  "src": "ddf44da36f5d0c39"
+ },
+ "ja:i18n:proof.caption.cover_html": {
+  "at": "2026-11-23T11:03:40",
+  "dst": "<b>biscuit</b> · 表紙",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.6,
+  "src": "58078f468d9e08e9"
+ },
+ "ja:i18n:proof.caption.design_html": {
+  "at": "2026-11-23T11:03:41",
+  "dst": "<b>biscuit_design</b> · 画像ページ — エリー、ビスケット、お父さん",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.9,
+  "src": "b68731201d42ae53"
+ },
+ "ja:i18n:proof.caption.sprites_html": {
+  "at": "2026-11-23T11:03:43",
+  "dst": "<b>biscuit_sprites</b> · 第1弾 — 立ち、走り、プレイボウ、座り、寝、唸りながらの震え",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 1.5,
+  "src": "e0057b9e8d6865e4"
+ },
+ "ja:i18n:proof.note_html": {
+  "at": "2026-11-23T11:03:39",
+  "dst": "1つのブックから4つの成果物——表紙、1ページに収めた登場人物、最初のスプライトバッチ、そして1ページ用にレンダリングされた1.6秒のクリップ。これらはすべて<code>biscuit-comes-home</code>に含まれています。",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 2.1,
+  "src": "d4bfcc3771bc887b"
+ },
+ "ja:i18n:section.art": {
+  "at": "2026-11-23T11:03:50",
+  "dst": "ご自身のアートワーク、あるいは生成されたアートワーク。お使いの環境、あるいは当社の環境。",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 1.0,
+  "src": "aeb1afbab598c92e"
+ },
+ "ja:i18n:section.faq": {
+  "at": "2026-11-23T11:03:51",
+  "dst": "よくあるご質問",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.3,
+  "src": "dbc468a14b601d5d"
+ },
+ "ja:i18n:section.features": {
+  "at": "2026-11-23T11:03:50",
+  "dst": "機能",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.2,
+  "src": "5697d03daef4de9c"
+ },
+ "ja:i18n:section.how": {
+  "at": "2026-11-23T11:03:49",
+  "dst": "仕組みについて",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.3,
+  "src": "9c870aa6e5e93270"
+ },
+ "ja:i18n:section.oss": {
+  "at": "2026-11-23T11:03:51",
+  "dst": "実行するすべてのものはオープンソースです",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.4,
+  "src": "7be4a15ae773d925"
+ },
+ "ja:i18n:section.pricing": {
+  "at": "2026-11-23T11:03:51",
+  "dst": "料金プラン",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.2,
+  "src": "dfe95783edfef791"
+ },
+ "ja:i18n:section.split": {
+  "at": "2026-12-16T12:12:14",
+  "dst": "無料版でできることと、クレジットで購入できるもの",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.3,
+  "src": "5b548d67c8c6a392"
+ },
+ "ja:i18n:seo.description": {
+  "at": "2026-11-23T11:03:27",
+  "dst": "Kwikは、手描きまたはAI生成後に調整された多層のPSDを読み取り、iOS、Android、デスクトップ向けのインタラクティブな絵本やゲームに変換します。すべてのレイヤーは、引き続きご自身で編集・変更が可能です。",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 1.9,
+  "src": "c48769299429645a"
+ },
+ "ja:i18n:split.table.cloud": {
+  "at": "2026-12-16T12:12:16",
+  "dst": "GPU上で",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.1,
+  "src": "8d1bb216f8ab957e"
+ },
+ "ja:i18n:split.table.cloud_note": {
+  "at": "2026-12-16T12:12:16",
+  "dst": "クレジット制（1件あたり$0.10）",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.3,
+  "src": "269504b119cdc7d8"
+ },
+ "ja:i18n:split.table.local": {
+  "at": "2026-12-16T12:12:16",
+  "dst": "ローカル環境で",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.2,
+  "src": "01315f2cb6fa5eb6"
+ },
+ "ja:i18n:split.table.local_note": {
+  "at": "2026-12-16T12:12:16",
+  "dst": "無料 · オープンソース · オフライン",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.2,
+  "src": "caa47b51c8b29641"
+ },
+ "ja:i18n:split.table.what": {
+  "at": "2026-12-16T12:12:15",
+  "dst": "製品概要",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.1,
+  "src": "1f36becc3aa7c8a8"
+ },
+ "ja:oss:.components[0].artifact": {
+  "at": "2026-12-16T12:23:37",
+  "dst": ".ccx",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.1,
+  "src": "f202ad7d0b1439cf"
+ },
+ "ja:oss:.components[0].name": {
+  "at": "2026-12-16T12:23:36",
+  "dst": "Kwik Exporter",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.2,
+  "src": "05a0665c615a988d"
+ },
+ "ja:oss:.components[0].role": {
+  "at": "2026-12-16T12:23:37",
+  "dst": "Kwik Exporter — レイヤーグループをページに変換し、塗り足しやオーバースキャンの設定、ページツリーの書き出しを行うPhotoshop用UXPプラグインです。",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.8,
+  "src": "b59f089f71be6375"
+ },
+ "ja:oss:.components[1].artifact": {
+  "at": "2026-12-16T12:23:38",
+  "dst": "Kwik",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.1,
+  "src": "9ab3eefcc63afaa1"
+ },
+ "ja:oss:.components[1].name": {
+  "at": "2026-12-16T12:23:37",
+  "dst": "kwik-CLI",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.1,
+  "src": "2a9b68b3be5a92cc"
+ },
+ "ja:oss:.components[1].role": {
+  "at": "2026-12-16T12:23:39",
+  "dst": "PhotoshopやPythonを一切使わずに、アップスケール、ブリードクロップ、レイヤー付きのpage.psd、Lua、md5によるアセット検証、そしてogvへのトランスコード（D18）まで、一連のパイプラインを完結させます。",
+  "model": "gemma4:26b-mlx",
+  "sec": 1.2,
+  "src": "79009025b2ca3ee6"
+ },
+ "ja:oss:.components[2].artifact": {
+  "at": "2026-12-16T12:23:39",
+  "dst": "ランタイム",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.1,
+  "src": "d92c6a81b2ff5009"
+ },
+ "ja:oss:.components[2].name": {
+  "at": "2026-12-16T12:23:39",
+  "dst": "Kwik Plugin",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.1,
+  "src": "a20c05e869da3e43"
+ },
+ "ja:oss:.components[2].role": {
+  "at": "2026-12-16T12:23:40",
+  "dst": "ビルド時および実行時に、ブックが動作するためのSolar2Dランタイムプラグインです。",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.5,
+  "src": "be6abb6c0345e63b"
+ },
+ "ja:oss:.components[3].artifact": {
+  "at": "2026-12-16T12:23:40",
+  "dst": "テンプレート",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.1,
+  "src": "5cde0f1298f41f7d"
+ },
+ "ja:oss:.components[3].name": {
+  "at": "2026-12-16T12:23:40",
+  "dst": "kwik5-project-template",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.2,
+  "src": "6dffaae4166aa7ce"
+ },
+ "ja:oss:.components[3].role": {
+  "at": "2026-12-16T12:23:40",
+  "dst": "新しいブックの骨組みとなる要素 — Solar2Dの設定、ビルド設定、そしてページツリーのワイヤーフォーマットです。",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.6,
+  "src": "fad6d791a0847b69"
+ },
+ "ja:oss:.components[4].artifact": {
+  "at": "2026-12-16T12:23:42",
+  "dst": "ローカルバックエンド",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.2,
+  "src": "c3482a7894061c1f"
+ },
+ "ja:oss:.components[4].credit": {
+  "at": "2026-12-16T12:24:36",
+  "dst": "guaardvark/guaardvark のフォーク版 — MIT, © 2025–2026 Albenze, Inc. オリジナルプロジェクト、その作者、およびドキュメントには、すべてのアップストリームに関するクレジットが保持されています。私たちの変更はフォーク独自のブランチに存在し、それらは私たちの責任となります。アップストリームのライセンス変更や、その代表として発言する権利は私たちにはありません。",
+  "model": "gemma4:26b-mlx",
+  "sec": 1.7,
+  "src": "d017e15cb81c9aa3"
+ },
+ "ja:oss:.components[4].fork": {
+  "at": "2026-12-16T12:23:41",
+  "dst": "https://github.com/Kwik-Dev/guaardvark",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.4,
+  "src": "b88ad3d86b2442de"
+ },
+ "ja:oss:.components[4].name": {
+  "at": "2026-12-16T12:23:41",
+  "dst": "guaardvark",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.2,
+  "src": "ddb3aee011eaca5e"
+ },
+ "ja:oss:.components[4].role": {
+  "at": "2026-12-16T12:23:42",
+  "dst": "ローカル生成スタック（独自のGPUサーバー + ComfyUI）。アート、ナレーション、音楽を、ご自身のマシン上で、無料かつオフラインで作成できます。",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.7,
+  "src": "7b475a5261955c1c"
+ },
+ "ja:oss:.components[4].url": {
+  "at": "2026-12-16T12:23:41",
+  "dst": "https://github.com/guaardvark/guaardvark",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.4,
+  "src": "59364c317e350a52"
+ },
+ "ja:oss:.components[5].artifact": {
+  "at": "2026-12-16T12:23:44",
+  "dst": "ブック",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.1,
+  "src": "6e317bcd6839e887"
+ },
+ "ja:oss:.components[5].name": {
+  "at": "2026-12-16T12:23:44",
+  "dst": "kwik5-sample-books",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.2,
+  "src": "e398876efa2dd5d5"
+ },
+ "ja:oss:.components[5].role": {
+  "at": "2026-12-16T12:23:45",
+  "dst": "biscuit-comes-home（上記のプルーフストリップの元となったブック）を含む、サンプルブック。",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.5,
+  "src": "763a1539ddaefc10"
+ },
+ "ja:oss:.components[6].artifact": {
+  "at": "2026-12-16T12:23:45",
+  "dst": "エンジン",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.1,
+  "src": "ed9f6f25068608ef"
+ },
+ "ja:oss:.components[6].credit": {
+  "at": "2026-12-16T12:23:47",
+  "dst": "また、これも弊社製品ではありません。Corona Labsによるサポート終了（主要開発者：Vlad Shcherban）後、コミュニティによってメンテナンスされているCorona SDKの公式オープンソースフォークであり、MITライセンスで提供されています。Kwikはそれらを利用するためのプラグインおよびパイプラインであり、独自のプライベートなランタイムではありません。",
+  "model": "gemma4:26b-mlx",
+  "sec": 1.4,
+  "src": "e57bb5eb99bf63bd"
+ },
+ "ja:oss:.components[6].name": {
+  "at": "2026-12-16T12:23:45",
+  "dst": "Solar2D",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.2,
+  "src": "9f565ae579332493"
+ },
+ "ja:oss:.components[6].role": {
+  "at": "2026-12-16T12:23:46",
+  "dst": "このブックを動かすエンジンは、iOS、tvOS、Android、macOS、Windows、Linux、そしてHTML5に対応した単一のコードベースで構成されており、シミュレーターを使用して繰り返し開発を行うことができます。",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.9,
+  "src": "5b642d0a29ac1e85"
+ },
+ "ja:oss:.components[6].url": {
+  "at": "2026-12-16T12:23:45",
+  "dst": "https://solar2d.com/",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.3,
+  "src": "9b605f8cec41df12"
+ },
+ "ja:oss:.footnote": {
+  "at": "2026-12-16T12:23:49",
+  "dst": "すべてをセルフホストすれば、費用は一切かかりません。有料となるのは、クラウドツールを利用するためのキュー、モデル、およびGPUのリソースです。これらはラップトップでは代替できない唯一の要素です。なお、以下の2つのクレジットは弊社のものではなく、それぞれの名称で記載しています。すべての基盤となるエンジンであるSolar2Dと、本フォークが依存しているAlbenze, Inc.のMITプロジェクトである-guaardvarkです。",
+  "model": "gemma4:26b-mlx",
+  "sec": 1.6,
+  "src": "f5cd45e8ceb8a3a7"
+ },
+ "ja:oss:.lede": {
+  "at": "2026-12-16T12:23:36",
+  "dst": "ご自身のローカル環境で実行するすべてのツールはオープンソース（MITまたはApache-2.0ライセンス）です。ライセンスキーの入力や、外部への通信（D2）も一切必要ありません。販売されているのは、お客様が所有していないGPUの計算時間のみです。以下の2つの項目は、私たちによって作成されたものではありません。フォーク版である guaardvark と、すべての基盤となるエンジンである Solar2D ですが、両者ともその旨を明記しています。",
+  "model": "gemma4:26b-mlx",
+  "sec": 1.7,
+  "src": "65b638f3df16118c"
+ },
+ "ja:packs:.packs[0].checkout.production": {
+  "at": "2026-12-16T12:23:51",
+  "dst": "https://buy.polar.sh/polar_cl_nip01ow6GGdVOwjhnSH6fTvo8etrfeiT43FqI1JGf1w",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.9,
+  "src": "9191f1d6862982d3"
+ },
+ "ja:packs:.packs[0].checkout.sandbox": {
+  "at": "2026-12-16T12:23:53",
+  "dst": "https://sandbox-api.polar.sh/v1/checkout-links/polar_cl_p7MVNHLqKA86YT4fgivdA0DvF4y6kVdEyyVIg0HPaZO/redirect",
+  "model": "gemma4:26b-mlx",
+  "sec": 1.1,
+  "src": "25ec4fab8a768c35"
+ },
+ "ja:packs:.packs[0].name": {
+  "at": "2026-12-16T12:23:50",
+  "dst": "スターター",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.1,
+  "src": "262b4ff6afdd7baa"
+ },
+ "ja:packs:.packs[0].note": {
+  "at": "2026-12-16T12:23:51",
+  "dst": "ブックの約3分の1のボリューム — 1つのチャプターで有料プランを試すには十分な量です",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.6,
+  "src": "acc28ddf5bc2034e"
+ },
+ "ja:packs:.packs[1].checkout.production": {
+  "at": "2026-12-16T12:23:54",
+  "dst": "https://buy.polar.sh/polar_cl_5JkOws8kLAO056B6gEAOYUUsMFE75cRo5IFXI3rl8hU",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.9,
+  "src": "dbe3c21236e84377"
+ },
+ "ja:packs:.packs[1].checkout.sandbox": {
+  "at": "2026-12-16T12:23:55",
+  "dst": "https://sandbox-api.polar.sh/v1/checkout-links/polar_cl_ii7v2sIfI3BfwBpknaZzR9bqNXJA0fs0suvbr08MhQB/redirect",
+  "model": "gemma4:26b-mlx",
+  "sec": 1.1,
+  "src": "9379c2274f9c84b4"
+ },
+ "ja:packs:.packs[1].name": {
+  "at": "2026-12-16T12:23:53",
+  "dst": "ブック",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.1,
+  "src": "909cb81127c5e194"
+ },
+ "ja:packs:.packs[1].note": {
+  "at": "2026-12-16T12:23:53",
+  "dst": "10ページのブックが、少し余る程度の長さです",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.3,
+  "src": "7836e84972ffcf2f"
+ },
+ "ja:packs:.packs[2].checkout.production": {
+  "at": "2026-12-16T12:23:56",
+  "dst": "https://buy.polar.sh/polar_cl_Ed7aElSNf7T4fr2Q7Jr55jVdo395SpgaM8aro2MtboL",
+  "model": "gemma4:26b-mlx",
+  "sec": 1.0,
+  "src": "d4c5a7dce3d6773b"
+ },
+ "ja:packs:.packs[2].checkout.sandbox": {
+  "at": "2026-12-16T12:23:58",
+  "dst": "https://sandbox-api.polar.sh/v1/checkout-links/polar_cl_DxmlKuzVY498dKl6WD25b2i67xLX4jJIxY1Lq31tjY8/redirect",
+  "model": "gemma4:26b-mlx",
+  "sec": 1.3,
+  "src": "f8ff30050859e6f0"
+ },
+ "ja:packs:.packs[2].name": {
+  "at": "2026-12-16T12:23:55",
+  "dst": "スタジオ",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.1,
+  "src": "0aa91af2ec4c1fd7"
+ },
+ "ja:packs:.packs[2].note": {
+  "at": "2026-12-16T12:23:55",
+  "dst": "3冊の本、あるいは1つの重いビデオチャプター",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.3,
+  "src": "b806f8aa24fa3d28"
+ },
+ "ja:packs:.portal.production": {
+  "at": "2026-12-16T12:23:50",
+  "dst": "https://polar.sh/kwiksher/portal",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.3,
+  "src": "ca624bcb400a8e6f"
+ },
+ "ja:packs:.portal.sandbox": {
+  "at": "2026-12-16T12:23:50",
+  "dst": "https://sandbox.polar.sh/kwiksher/portal",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.3,
+  "src": "55b533ad0311e08b"
+ },
+ "ja:paths:.lede": {
+  "at": "2026-11-23T11:03:06",
+  "dst": "KwikではGPUは不要であり、生成されたアートも必要ありません。クラウドアカウントなしで、Photoshopだけでブックを制作することも可能です。",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 1.1,
+  "src": "bb9b68de89e6ae7a"
+ },
+ "ja:paths:.paths[0].body": {
+  "at": "2026-11-23T11:03:09",
+  "dst": "ページはPSDファイルで、レイヤーごとにグループ化されています。手描き、インク、スキャン、撮影、あるいはPhotoshopのAI機能（ジェネレーティブフィル、ジェネレーティブエクスパンドなど）で組み立てたものでも構いません。Kwikはファイルを読み込むだけで、ピクセルがどのように生成されたかは問いません。",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 2.6,
+  "src": "499ee73923ec8430"
+ },
+ "ja:paths:.paths[0].note": {
+  "at": "2026-11-23T11:03:10",
+  "dst": "アカウントも、キーも、アップロードも不要。",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.6,
+  "src": "801bf6841a6c07ac"
+ },
+ "ja:paths:.paths[0].tag": {
+  "at": "2026-11-23T11:03:06",
+  "dst": "常に無料",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.2,
+  "src": "446ba35d4558f22f"
+ },
+ "ja:paths:.paths[0].title": {
+  "at": "2026-11-23T11:03:06",
+  "dst": "Photoshopで描く",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.3,
+  "src": "628df25137a2cffc"
+ },
+ "ja:paths:.paths[1].body": {
+  "at": "2026-11-23T11:03:14",
+  "dst": "Guaardvark — guaardvark/guaardvark のフォーク、MIT、© Albenze, Inc. — は、クラウドが使用するのと同じジョブエンベロープから、アート、ナレーション、音楽をローカルで処理します。これにより、同じページのローカルレンダリングとクラウドレンダリングの結果を比較可能にします。コマンドは kwik setup で、バックエンドをネイティブまたは Docker でインストールします。",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 3.7,
+  "src": "73d3d62934b51c73"
+ },
+ "ja:paths:.paths[1].note": {
+  "at": "2026-11-23T11:03:15",
+  "dst": "ご自身のGPUが必要です。データはマシン外に送信されません。",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.9,
+  "src": "bc28d99f3daceedd"
+ },
+ "ja:paths:.paths[1].tag": {
+  "at": "2026-11-23T11:03:10",
+  "dst": "無料、オープンソース",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.2,
+  "src": "7da1cdd6715f782a"
+ },
+ "ja:paths:.paths[1].title": {
+  "at": "2026-11-23T11:03:10",
+  "dst": "ローカルで生成",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.2,
+  "src": "9c26a8bb11ae6565"
+ },
+ "ja:paths:.paths[2].body": {
+  "at": "2026-11-23T11:03:18",
+  "dst": "クラウドは必須ではなく、選択肢です。モデルを動作できないノートPC、動画の多いページ、Cast LoRA に対応します。課金単位はクレジットで、無断で処理が開始されることはありません。費用が発生するジョブは、実行前に価格を明示します。",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 2.3,
+  "src": "181efb023cc83776"
+ },
+ "ja:paths:.paths[2].note": {
+  "at": "2026-11-23T11:03:18",
+  "dst": "1人あたり1回のみ、30クレジットを無料提供（D16）。",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.9,
+  "src": "c00a2a582cb26255"
+ },
+ "ja:paths:.paths[2].tag": {
+  "at": "2026-11-23T11:03:15",
+  "dst": "任意、従量課金",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.4,
+  "src": "7703919a07af3eda"
+ },
+ "ja:paths:.paths[2].title": {
+  "at": "2026-11-23T11:03:15",
+  "dst": "クラウドGPUを使用する",
+  "model": "qwen3.8:27b-mlx",
+  "sec": 0.3,
+  "src": "302672fdf1d1dd10"
+ },
+ "ja:pricing:.book.label": {
+  "at": "2026-12-16T12:24:03",
+  "dst": "10ページのブック",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.2,
+  "src": "d8e77d70453d40f8"
+ },
+ "ja:pricing:.book.note": {
+  "at": "2026-12-16T12:24:03",
+  "dst": "画像40枚、ナレーション10分、4秒のクリップ10本",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.5,
+  "src": "5cba58288a9408a7"
+ },
+ "ja:pricing:.freeNote": {
+  "at": "2026-12-16T12:23:59",
+  "dst": "キーごとではなくお客様ごとに1回限り — 15ページの画像、または1ページ分のレンダリング・ナレーション・楽曲付きの構成が可能です。",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.7,
+  "src": "91fd715f89701874"
+ },
+ "ja:pricing:.tools[0].key": {
+  "at": "2026-12-16T12:23:59",
+  "dst": "cast_render",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.2,
+  "src": "9f0efaced4b2a997"
+ },
+ "ja:pricing:.tools[0].name": {
+  "at": "2026-12-16T12:23:59",
+  "dst": "ページ画像 (cast_render)",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.3,
+  "src": "c1b2e6e642f0e0a4"
+ },
+ "ja:pricing:.tools[0].note": {
+  "at": "2026-12-16T12:23:59",
+  "dst": "1ページ構成のプレート、24 GBのプール",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.3,
+  "src": "141cad2e5a051aea"
+ },
+ "ja:pricing:.tools[1].key": {
+  "at": "2026-12-16T12:24:00",
+  "dst": "tts_speak",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.2,
+  "src": "2da17e4096953edb"
+ },
+ "ja:pricing:.tools[1].name": {
+  "at": "2026-12-16T12:24:00",
+  "dst": "ナレーション (tts_speak)",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.2,
+  "src": "2496c5ab61e8fa75"
+ },
+ "ja:pricing:.tools[1].unit": {
+  "at": "2026-12-16T12:24:00",
+  "dst": "1分あたりの単価",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.2,
+  "src": "93097cecf1f51f56"
+ },
+ "ja:pricing:.tools[2].key": {
+  "at": "2026-12-16T12:24:00",
+  "dst": "BGM",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.2,
+  "src": "a5bcd1ec5059082d"
+ },
+ "ja:pricing:.tools[2].name": {
+  "at": "2026-12-16T12:24:00",
+  "dst": "BGM (music_bed)",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.2,
+  "src": "2712724bed2c2b49"
+ },
+ "ja:pricing:.tools[2].unit": {
+  "at": "2026-12-16T12:24:01",
+  "dst": "1分あたりの単価",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.2,
+  "src": "93097cecf1f51f56"
+ },
+ "ja:pricing:.tools[3].key": {
+  "at": "2026-12-16T12:24:01",
+  "dst": "ビデオクリップ",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.2,
+  "src": "3c9fff9dba439b5c"
+ },
+ "ja:pricing:.tools[3].name": {
+  "at": "2026-12-16T12:24:01",
+  "dst": "ビデオクリップ (video_clip)",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.3,
+  "src": "92387e50a931abd1"
+ },
+ "ja:pricing:.tools[3].unit": {
+  "at": "2026-12-16T12:24:01",
+  "dst": "出力1秒あたりの",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.2,
+  "src": "af963f279e80fbb6"
+ },
+ "ja:pricing:.tools[4].key": {
+  "at": "2026-12-16T12:24:02",
+  "dst": "cast_train",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.2,
+  "src": "111831ea562a992a"
+ },
+ "ja:pricing:.tools[4].name": {
+  "at": "2026-12-16T12:24:01",
+  "dst": "Cast LoRAトレーニング (cast_train)",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.3,
+  "src": "a92205cb56f00183"
+ },
+ "ja:pricing:.tools[4].note": {
+  "at": "2026-12-16T12:24:02",
+  "dst": "1つの被写体を一度学習させるだけで、あらゆるページで再利用できます",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.4,
+  "src": "e405e32961ed1365"
+ },
+ "ja:pricing:.tools[5].key": {
+  "at": "2026-12-16T12:24:02",
+  "dst": "アップスケール",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.1,
+  "src": "d2c4f1b5a5369864"
+ },
+ "ja:pricing:.tools[5].name": {
+  "at": "2026-12-16T12:24:02",
+  "dst": "アップスケール",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.1,
+  "src": "ddd081f58488b065"
+ },
+ "ja:pricing:.tools[5].note": {
+  "at": "2026-12-16T12:24:03",
+  "dst": "画像ごとにクラウドエンジンを使用します。ローカルでのアップスケールは無料です。",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.4,
+  "src": "86aaea99ab2d3a40"
+ },
+ "ja:split:.footnote": {
+  "at": "2026-12-16T12:24:16",
+  "dst": "クレジットを消費するジョブについては、実行前に価格が表示されます。クラウドがローカルの代替として、いつの間にか動作しているということはありません。ツールごとの料金は「Pricing」の表に記載されています。また、その境界線については、3つ目のガイド「The cloud」で詳しく解説しています。",
+  "model": "gemma4:26b-mlx",
+  "sec": 1.4,
+  "src": "1c28f05b857f1407"
+ },
+ "ja:split:.lede": {
+  "at": "2026-12-16T12:24:06",
+  "dst": "2つの列、1行の構成です。左側の列にあるものはすべて、MITやApacheライセンスの無料で使用できるソフトウェアであり、ライセンスキーも不要でオフラインでも動作します。右側の列は、購入する必要のないGPUであり、Kwikで唯一費用が発生するものです。ほとんどの行は、より高性能なマシンで行う作業と同じです。レンダリング速度が遅くなったとしても、それはレンダリングであることに変わりはありません (D14)。唯一の完全なクラウド専用の行は、封印されたブックのタイムスタンプを記録するアンカーであり、最終行にその旨が記載されています。",
+  "model": "gemma4:26b-mlx",
+  "sec": 2.3,
+  "src": "31d4c6b5741af007"
+ },
+ "ja:split:.rows[0].cloud": {
+  "at": "2026-12-16T12:24:07",
+  "dst": "cast_render · 1ページあたり2クレジット",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.3,
+  "src": "0454cfcdb775f53e"
+ },
+ "ja:split:.rows[0].local": {
+  "at": "2026-12-16T12:24:06",
+  "dst": "Photoshopで描画するか、ご自身のGPU上の guaardvark で生成するか、自由にお選びいただけます。",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.6,
+  "src": "76237ac84f57cff5"
+ },
+ "ja:split:.rows[0].what": {
+  "at": "2026-12-16T12:24:06",
+  "dst": "ページアート",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.1,
+  "src": "a24e02a94c7af4b3"
+ },
+ "ja:split:.rows[1].cloud": {
+  "at": "2026-12-16T12:24:07",
+  "dst": "アップスケール · 画像1枚につき1クレジット",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.3,
+  "src": "0e80b324c09c664c"
+ },
+ "ja:split:.rows[1].local": {
+  "at": "2026-12-16T12:24:07",
+  "dst": "kwik5-CLIにおけるアップスケール工程",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.3,
+  "src": "d4e5bb4ec1b5906c"
+ },
+ "ja:split:.rows[1].what": {
+  "at": "2026-12-16T12:24:07",
+  "dst": "アップスケール",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.1,
+  "src": "ddd081f58488b065"
+ },
+ "ja:split:.rows[2].cloud": {
+  "at": "2026-12-16T12:24:08",
+  "dst": "tts_speak · 1分間につき1クレジット",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.3,
+  "src": "db339e6374106a81"
+ },
+ "ja:split:.rows[2].local": {
+  "at": "2026-12-16T12:24:08",
+  "dst": "guaardvarkによるローカルのテキスト読み上げ",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.3,
+  "src": "9dc82d3dfb63f15e"
+ },
+ "ja:split:.rows[2].what": {
+  "at": "2026-12-16T12:24:08",
+  "dst": "ナレーション",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.1,
+  "src": "d90a31d7b5657632"
+ },
+ "ja:split:.rows[3].cloud": {
+  "at": "2026-12-16T12:24:09",
+  "dst": "music_bed · 1分ごとに1クレジット消費",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.3,
+  "src": "abd42600ac5c50b4"
+ },
+ "ja:split:.rows[3].local": {
+  "at": "2026-12-16T12:24:09",
+  "dst": "ローカルのミュージックモデルは、クラウド版と同じジョブエンベロープを使用します。",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.4,
+  "src": "fde0c7311ef5b114"
+ },
+ "ja:split:.rows[3].what": {
+  "at": "2026-12-16T12:24:08",
+  "dst": "音楽",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.1,
+  "src": "6eb00b4b2614a144"
+ },
+ "ja:split:.rows[4].cloud": {
+  "at": "2026-12-16T12:24:10",
+  "dst": "video_clip · 出力1秒につき5クレジット",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.3,
+  "src": "de15c2ca4585df9b"
+ },
+ "ja:split:.rows[4].local": {
+  "at": "2026-12-16T12:24:10",
+  "dst": "ローカルのビデオモデル — 生成速度は低下しますが、出力の形状は変わりません",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.4,
+  "src": "bc3bb26996ecd0ac"
+ },
+ "ja:split:.rows[4].what": {
+  "at": "2026-12-16T12:24:09",
+  "dst": "ビデオクリップ",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.2,
+  "src": "b83f43f984eefd7a"
+ },
+ "ja:split:.rows[5].cloud": {
+  "at": "2026-12-16T12:24:11",
+  "dst": "cast_train · 40 クレジット（1回のトレーニングで、何度でも再利用可能）",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.5,
+  "src": "a8725dc9c596716f"
+ },
+ "ja:split:.rows[5].local": {
+  "at": "2026-12-16T12:24:10",
+  "dst": "GPUの性能を、あなたのスケジュールに合わせて。",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.3,
+  "src": "b48a00ca8be3ca4e"
+ },
+ "ja:split:.rows[5].what": {
+  "at": "2026-12-16T12:24:10",
+  "dst": "Cast LoRAトレーニング",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.2,
+  "src": "f7f2efa592ff6d37"
+ },
+ "ja:split:.rows[6].cloud": {
+  "at": "2026-12-16T12:24:12",
+  "dst": "売買は行われません。クラウドがお客様のブックをビルド、署名、または出荷することはありません。",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.5,
+  "src": "b64b55fb7cf57483"
+ },
+ "ja:split:.rows[6].local": {
+  "at": "2026-12-16T12:24:12",
+  "dst": "Kwik Exporter と kwik5-CLI",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.3,
+  "src": "ea569f5f2a931b9b"
+ },
+ "ja:split:.rows[6].what": {
+  "at": "2026-12-16T12:24:11",
+  "dst": "ビルド — ブリード、レイヤー化された page.psd、Lua、アセットゲート",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.5,
+  "src": "e0870ca7002d07d6"
+ },
+ "ja:split:.rows[7].cloud": {
+  "at": "2026-12-16T12:24:13",
+  "dst": "販売は行いません。アカウント作成、ライセンスキーの取得、外部への通信も一切不要です。",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.5,
+  "src": "5b0a49f96ffa36f0"
+ },
+ "ja:split:.rows[7].local": {
+  "at": "2026-12-16T12:24:13",
+  "dst": "Solar2D — iOS, tvOS, Android, デスクトップ, オフライン対応",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.5,
+  "src": "88973ad6166b165a"
+ },
+ "ja:split:.rows[7].what": {
+  "at": "2026-12-16T12:24:12",
+  "dst": "ブックの実行",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.2,
+  "src": "85f1104d36b0a4dc"
+ },
+ "ja:split:.rows[8].cloud": {
+  "at": "2026-12-16T12:24:14",
+  "dst": "クラウドによってステージ上で発行される、タイムスタンプ付きのアンカー",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.4,
+  "src": "2061854a3ebfa029"
+ },
+ "ja:split:.rows[8].local": {
+  "at": "2026-12-16T12:24:14",
+  "dst": "kwikを使用してオフラインでのビルドと検証が可能です。ファイルはバンドル内に含まれます。",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.5,
+  "src": "fd0e11a4d114b714"
+ },
+ "ja:split:.rows[8].what": {
+  "at": "2026-12-16T12:24:13",
+  "dst": "ブックの封印",
+  "model": "gemma4:26b-mlx",
+  "sec": 0.2,
+  "src": "30b33265c6e0aa55"
+ }
+}

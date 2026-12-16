@@ -1,0 +1,47 @@
+# Tokens that must survive translation byte-identical.
+#
+# This list is enforced mechanically by translate/run.py: a translation that drops one of these
+# fails the run instead of shipping. Prompt instructions alone are not a guarantee — a model that
+# "helpfully" renders PSD as 画像ファイル has broken the product's own name.
+keep:
+  # product and engine
+  - PSD
+  - Kwik
+  - Kwik Exporter
+  - Kwik Plugin
+  - Solar2D
+  - kwik-CLI
+  - .ccx
+  - guaardvark
+  - guaardvark/guaardvark   # the fork's own path; misspelt once by the model in oss.yaml
+  - GitHub
+  - Kwik-Dev
+  - Polar
+  - ComfyUI
+  - Discord
+  # decision numbers: the docs cite them, so they must survive
+  - D13
+  - D16
+  # code, formats and identifiers
+  - Lua
+  - PNG
+  - MP4
+  - OGV
+  - webm
+  - iOS
+  - Android
+  - macOS
+  - Windows
+  - Linux
+
+# Preferred renderings: not enforced (a translation that says クレジット passes either way), but
+# telling the model up front is cheaper than correcting it afterwards.
+prefer:
+  credits: クレジット
+  layer: レイヤー
+  page: ページ
+  book: ブック
+  cloud: クラウド
+  licence key: ライセンスキー
+  open source: オープンソース
+  storybook: 絵本

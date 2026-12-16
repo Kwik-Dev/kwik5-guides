@@ -1,0 +1,36 @@
+# Japanese copy. Machine translation (gemma4:26b-mlx) — human review pending.
+# Structure mirrors data/en/pricing.yaml; comments there are the source of truth.
+
+---
+creditUSD: 0.1
+freeCredits: 30
+freeNote: キーごとではなくお客様ごとに1回限り — 15ページの画像、または1ページ分のレンダリング・ナレーション・楽曲付きの構成が可能です。
+tools:
+- name: ページ画像 (cast_render)
+  key: cast_render
+  credits: 2
+  note: 1ページ構成のプレート、24 GBのプール
+- name: ナレーション (tts_speak)
+  key: tts_speak
+  credits: 1
+  unit: 1分あたりの単価
+- name: BGM (music_bed)
+  key: BGM
+  credits: 1
+  unit: 1分あたりの単価
+- name: ビデオクリップ (video_clip)
+  key: ビデオクリップ
+  credits: 5
+  unit: 出力1秒あたりの
+- name: Cast LoRAトレーニング (cast_train)
+  key: cast_train
+  credits: 40
+  note: 1つの被写体を一度学習させるだけで、あらゆるページで再利用できます
+- name: アップスケール
+  key: アップスケール
+  credits: 1
+  note: 画像ごとにクラウドエンジンを使用します。ローカルでのアップスケールは無料です。
+book:
+  credits: 290
+  label: 10ページのブック
+  note: 画像40枚、ナレーション10分、4秒のクリップ10本

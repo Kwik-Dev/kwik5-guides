@@ -1,0 +1,35 @@
+# Japanese copy. Machine translation (gemma4:26b-mlx) — human review pending.
+# Structure mirrors data/en/packs.yaml; comments there are the source of truth.
+
+---
+beta:
+  capCredits: 100
+  maxJobCredits: 75
+portal:
+  production: https://polar.sh/kwiksher/portal
+  sandbox: https://sandbox.polar.sh/kwiksher/portal
+packs:
+- name: スターター
+  credits: 100
+  price: 10
+  note: ブックの約3分の1のボリューム — 1つのチャプターで有料プランを試すには十分な量です
+  checkout:
+    production: https://buy.polar.sh/polar_cl_nip01ow6GGdVOwjhnSH6fTvo8etrfeiT43FqI1JGf1w
+    sandbox: https://sandbox-api.polar.sh/v1/checkout-links/polar_cl_p7MVNHLqKA86YT4fgivdA0DvF4y6kVdEyyVIg0HPaZO/redirect
+- name: ブック
+  credits: 300
+  price: 30
+  productionOnly: true
+  note: 10ページのブックが、少し余る程度の長さです
+  featured: true
+  checkout:
+    production: https://buy.polar.sh/polar_cl_5JkOws8kLAO056B6gEAOYUUsMFE75cRo5IFXI3rl8hU
+    sandbox: https://sandbox-api.polar.sh/v1/checkout-links/polar_cl_ii7v2sIfI3BfwBpknaZzR9bqNXJA0fs0suvbr08MhQB/redirect
+- name: スタジオ
+  credits: 1000
+  price: 100
+  productionOnly: true
+  note: 3冊の本、あるいは1つの重いビデオチャプター
+  checkout:
+    production: https://buy.polar.sh/polar_cl_Ed7aElSNf7T4fr2Q7Jr55jVdo395SpgaM8aro2MtboL
+    sandbox: https://sandbox-api.polar.sh/v1/checkout-links/polar_cl_DxmlKuzVY498dKl6WD25b2i67xLX4jJIxY1Lq31tjY8/redirect
